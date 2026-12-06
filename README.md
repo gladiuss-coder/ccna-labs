@@ -4,6 +4,8 @@ Practical Cisco networking labs I built and tested while completing an instructo
 Each lab includes the topology, addressing plan, full device configurations, verification commands, and screenshots of the results.
 
 **Author:** Raed Alnuayri · Computer Science graduate · Jeddah, Saudi Arabia
+**🌐 Live site:** https://gladiuss-coder.github.io/ccna-labs/ — interactive Arabic study guide with all labs, a subnet calculator, a binary converter and a 20-question quiz.
+
 **Tools:** Cisco Packet Tracer · Cisco IOS CLI · GNS3 / EVE-NG (for features not in Packet Tracer)
 
 ## Skills demonstrated

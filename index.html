@@ -1,0 +1,2489 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل CCNA العملي</title>
+<meta name="description" content="شرح محتوى CCNA 200-301 بالعربي مع 19 لاب عملي على Packet Tracer وأدوات تفاعلية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study guide, clear and exact like an engineering datasheet
+   IDEA a network topology: the six exam domains are stations on one link, labs are devices you configure
+   PICTURE the hero route map: six stations with live progress rings, drawn from your ticks
+   COLOUR cobalt #1240e0 title field, white ground, one colour per exam domain, yellow #ffd84a for progress
+   TYPE IBM Plex Sans Arabic for text, JetBrains Mono for every CLI command
+   LAYOUT cobalt band with title and map across the top, then topics, labs, tools and quiz as bands; one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#11141c,#e8ebf5);--mut:light-dark(#4b5263,#a3aac0);--pan:light-dark(#eef2ff,#131a2e);--line:light-dark(#d6dcf0,#252e4a);--cob:light-dark(#1240e0,#2a52f0);--yel:#ffd84a;--fund:light-dark(#1240e0,#7d9bff);--access:light-dark(#0a7f86,#4fd0d6);--connect:light-dark(#c9470a,#ff9a5c);--services:light-dark(#7b3fc4,#c49bff);--security:light-dark(#c4153a,#ff7a92);--auto:light-dark(#8a6a00,#e8c34a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.2;margin:0 0 8px;text-wrap:balance}
+h3{font-size:20px;margin:0 0 8px}
+a{color:inherit}
+code,pre{font-family:"JetBrains Mono",Consolas,monospace}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+.fig{position:relative}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--cob);color:#fff;padding-inline:max(5vw,16px)}
+.topin{max-width:1240px;margin-inline:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-block:10px}
+.brand{font-weight:700;font-size:18px;text-decoration:none;white-space:nowrap}
+.nav{display:flex;gap:4px;overflow-x:auto;flex:1 1 auto}
+.nav a{flex:none;text-decoration:none;padding:8px 12px;border-radius:8px;font-size:15px}
+.nav a:hover,.nav a:focus-visible{background:rgba(255,255,255,.16);outline:none}
+#q{flex:0 1 260px;font:inherit;font-size:16px;padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff}
+#q::placeholder{color:rgba(255,255,255,.75)}
+#q:focus{outline:2px solid var(--yel);outline-offset:1px}
+@media(max-width:600px){#q{flex:1 1 100%}}
+</style>
+<header class="top"><div class="topin">
+<a class="brand" href="#home">دليل CCNA العملي</a>
+<nav class="nav" aria-label="الأقسام"><a href="#home">الخريطة</a><a href="#topics">المحتوى</a><a href="#labs">اللابات</a><a href="#tools">الأدوات</a><a href="#quiz">اختبر نفسك</a></nav>
+<input id="q" type="search" placeholder="ابحث: OSPF، VLAN، NAT…" aria-label="بحث">
+</div></header>
+
+<main id="main">
+<style>
+.hero{background:var(--cob);color:#fff}
+.hero .wrap{display:grid;gap:20px}
+.hero p{margin:0;max-width:62ch;color:rgba(255,255,255,.88);font-size:17px}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:6px}
+.stats b{display:block;font-size:clamp(26px,3vw,34px);line-height:1.1;font-family:"JetBrains Mono",monospace}
+.stats span{font-size:14px;color:rgba(255,255,255,.8)}
+#map{min-height:250px}
+#map text{font-family:"IBM Plex Sans Arabic",sans-serif;fill:#fff}
+#map a{cursor:pointer}
+#map a:focus-visible circle.ring{stroke:var(--yel)}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:10px;margin:0;padding:0;list-style:none;counter-reset:s}
+.howto li{background:rgba(255,255,255,.1);border-radius:10px;padding:10px 14px;font-size:15px;counter-increment:s}
+.howto li::before{content:counter(s);font-family:"JetBrains Mono",monospace;font-weight:600;color:var(--yel);margin-inline-end:8px}
+</style>
+<section id="home" class="band hero"><div class="wrap">
+<div><h2>CCNA 200-301 من الفهم إلى التطبيق</h2>
+<p>ملخص الشهادة كامل بالعربي، و19 لاب عملي على Packet Tracer مع خطوات التطبيق والأوامر، وأدوات تتدرب عليها. علّم على كل موضوع تقرأه وكل لاب تطبقه وتابع تقدمك على الخريطة.</p></div>
+<div class="stats"><div><b>21</b><span>موضوع</span></div><div><b>19</b><span>لاب عملي</span></div><div><b id="pct">0%</b><span>تقدمك</span></div><div><b>6</b><span>محاور الاختبار</span></div></div>
+<div class="fig" id="map" role="img" aria-label="خريطة محاور الاختبار الستة مع نسبة تقدمك في كل محور"></div>
+<ol class="howto"><li>اقرأ الموضوع من «المحتوى»</li><li>افتح اللاب المرتبط فيه</li><li>طبّقه على Packet Tracer واكتب الأوامر بيدك</li><li>تأكد من «علامة النجاح» وعلّم عليه</li></ol>
+</div></section>
+
+<style>
+.sech{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 20px;margin-bottom:20px}
+.sech p{margin:0;color:var(--mut);max-width:60ch}
+.dom{border-top:3px solid var(--c);margin-bottom:28px}
+.domh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding-block:12px}
+.domh h3{margin:0;color:var(--c)}
+.w{font-size:14px;color:var(--mut);white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-inline-start:auto}
+.chip{font-size:13px;text-decoration:none;border:1px solid var(--c);color:var(--c);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.chip:hover{background:var(--c);color:var(--bg)}
+.topic{border-bottom:1px solid var(--line)}
+.topic summary{display:flex;align-items:center;gap:12px;padding:12px 4px;cursor:pointer;list-style:none;min-height:52px}
+.topic summary::-webkit-details-marker{display:none}
+.topic summary:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.tn{font-family:"JetBrains Mono",monospace;font-weight:600;color:var(--c);width:2em;flex:none}
+.tt{flex:1;font-weight:500;font-size:17px}
+.topic[open] .tt{color:var(--c)}
+.done{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--mut);white-space:nowrap;cursor:pointer}
+.done input{width:20px;height:20px;accent-color:var(--c);margin:0}
+.tb{padding:0 calc(2em + 16px) 18px 4px;max-width:900px}
+.tb ul{padding-inline-start:1.2em;margin:6px 0}
+.tb li{margin-bottom:4px}
+.tb pre,.md pre{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:14px;font-size:14px;line-height:1.6;position:relative;text-align:left}
+.tb code,.md code{font-size:.9em}
+.tb p code,.tb li code,.md p code,.md li code,.md td code{background:var(--pan);padding:1px 5px;border-radius:4px}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
+th{background:var(--pan);font-weight:700}
+blockquote{margin:10px 0;padding:8px 14px;border-inline-start:3px solid var(--c,var(--cob));background:var(--pan);border-radius:0 8px 8px 0}
+blockquote p{margin:0}
+@media(max-width:600px){.tb{padding-inline:0}table{font-size:13px}th,td{padding:6px 5px}}
+</style>
+<section id="topics" class="band"><div class="wrap">
+<div class="sech"><div><h2>محتوى الشهادة</h2><p>مقسّم على محاور اختبار CCNA 200-301 الستة مع وزن كل محور. اضغط أي موضوع عشان تفتحه، والأزرار جنب كل محور توديك للابات المرتبطة فيه.</p></div></div>
+<section class="dom" id="dom-fund" style="--c:var(--fund)"><header class="domh"><h3>أساسيات الشبكات</h3><span class="w">20% من الاختبار</span><div class="chips"></div></header><details class="topic" id="t1" data-k="t1" data-d="fund"><summary><span class="tn">1</span><span class="tt">أساسيات الشبكات و IPv4</span><label class="done" onclick="event.stopPropagation()"><input type="checkbox" data-done="t1"> قرأته</label></summary><div class="tb"><ul>
+<li><strong>السيرفرات</strong>: Web (صفحات المواقع)، Mail (البريد)، FTP (مشاركة الملفات بصلاحيات)، Database، DNS (يحوّل اسم النطاق إلى IP).</li>
+<li><strong>IPv4</strong>: عنوان منطقي طوله 32 بت، مقسوم إلى 4 أقسام (Octets) كل قسم 8 بت وقيمته من 0 إلى 255.</li>
+<li><strong>أنواع الإرسال</strong>: Unicast (لجهاز واحد) – Multicast (لمجموعة) – Broadcast (للكل).</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>أول Octet</th>
+<th>Default Mask</th>
+<th>ملاحظة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>1–126</td>
+<td>255.0.0.0</td>
+<td>N.H.H.H</td>
+</tr>
+<tr>
+<td>B</td>
+<td>128–191</td>
+<td>255.255.0.0</td>
+<td>N.N.H.H</td>
+</tr>
+<tr>
+<td>C</td>
+<td>192–223</td>
+<td>255.255.255.0</td>
+<td>N.N.N.H</td>
+</tr>
+<tr>
+<td>D</td>
+<td>224–239</td>
+<td>—</td>
+<td>Multicast</td>
+</tr>
+<tr>
+<td>E</td>
+<td>240–255</td>
+<td>—</td>
+<td>للأبحاث</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>العناوين الخاصة (Private)</strong>: <code>10.0.0.0/8</code> – <code>172.16.0.0/12</code> – <code>192.168.0.0/16</code>.</li>
+<li><strong>Loopback</strong>: <code>127.0.0.1</code> لاختبار كرت الشبكة. <strong>APIPA</strong>: <code>169.254.0.0/16</code> يأخذه الجهاز لنفسه إذا ما لقى DHCP.</li>
+<li>في أي شبكة: <strong>Network Address</strong> (أول عنوان، كل بتات الـHost = 0) – <strong>Broadcast</strong> (آخر عنوان، كل البتات = 1) – وبينهم <strong>Valid Hosts</strong>.</li>
+<li><strong>Subnet Mask</strong>: البتات 1 = جزء الشبكة، البتات 0 = جزء الأجهزة.</li>
+</ul></div></details><details class="topic" id="t2" data-k="t2" data-d="fund"><summary><span class="tn">2</span><span class="tt">السويتش (Layer 2)</span><label class="done" onclick="event.stopPropagation()"><input type="checkbox" data-done="t2"> قرأته</label></summary><div class="tb"><ul>
+<li>يربط الأجهزة داخل نفس الـLAN ويشتغل بـ <strong>MAC Address</strong> ويبني <strong>MAC Address Table</strong>.</li>
+<li>كل منفذ = Collision Domain مستقل، وكل المنافذ = Broadcast Domain واحد (بدون VLANs).</li>
+<li>إذا كان الـMAC الوجهة موجود بالجدول → Unicast للمنفذ الصحيح، وإذا مو موجود → Flood لكل المنافذ ما عدا اللي جاء منه.</li>
+<li><strong>MAC</strong>: 48 بت بالـHex، أول 24 بت هي <strong>OUI</strong> (رقم الشركة المصنعة).</li>
+<li><strong>ARP</strong>: يجيب الـMAC من الـIP.</li>
+<li><strong>الكيابل</strong>: Straight (أجهزة مختلفة: PC↔Switch، Switch↔Router) – Crossover (أجهزة متشابهة: Switch↔Switch، PC↔PC، Router↔Router) – Rollover/Console (للإعداد من الكمبيوتر).</li>
+<li><strong>الذاكرة</strong>: ROM (فحص الهاردوير والإقلاع) – RAM (<code>running-config</code>) – NVRAM (<code>startup-config</code>) – Flash (نظام IOS).</li>
+<li><strong>أوضاع CLI</strong>: User <code>&gt;</code> → Privileged <code>#</code> → Global Config <code>(config)#</code>.</li>
+<li>أهم الأوامر: <code>hostname</code>، <code>enable secret</code>، <code>line console 0</code> / <code>line vty</code>، <code>service password-encryption</code>، <code>copy running-config startup-config</code>، <code>show mac address-table</code>.</li>
+</ul></div></details><details class="topic" id="t8" data-k="t8" data-d="fund"><summary><span class="tn">8</span><span class="tt">Subnetting</span><label class="done" onclick="event.stopPropagation()"><input type="checkbox" data-done="t8"> قرأته</label></summary><div class="tb"><ul>
+<li>تقسيم شبكة كبيرة إلى شبكات أصغر لتقليل هدر العناوين. FLSM (نفس الحجم) أو VLSM (أحجام مختلفة).</li>
+<li><strong>الخطوات</strong>: حدد عدد بتات الـHosts المطلوبة → الباقي للشبكة → احسب الـMask الجديد → احسب <strong>Block Size</strong> (256 − آخر Octet بالـMask) → اكتب النطاقات.</li>
+<li><strong>مثال</strong>: <code>192.168.1.0/26</code> → Mask <code>255.255.255.192</code> → Block = 64 → الشبكات: .0، .64، .128، .192 وكل شبكة فيها 62 جهاز.</li>
+<li>عدد الأجهزة = 2^(بتات الـHost) − 2.</li>
+<li><strong>Wildcard Mask</strong> = 255.255.255.255 − Subnet Mask (يُستخدم في OSPF و ACL).</li>
+</ul></div></details><details class="topic" id="t9" data-k="t9" data-d="fund"><summary><span class="tn">9</span><span class="tt">IPv6</span><label class="done" onclick="event.stopPropagation()"><input type="checkbox" data-done="t9"> قرأته</label></summary><div class="tb"><ul>
+<li>128 بت بالـHex، 8 مجموعات × 16 بت، مفصولة بـ <code>:</code>. عادةً أول 64 بت = Prefix وآخر 64 بت = Interface ID.</li>
+<li><strong>الاختصار</strong>: احذف الأصفار البادئة، واستبدل مجموعة أصفار متتالية بـ <code>::</code> (مرة وحدة فقط).</li>
+<li><strong>الأنواع</strong>: Global Unicast (<code>2000::/3</code>، مثل الـPublic) – Link-Local (<code>FE80::/10</code>، ما يتوجه خارج الرابط) – Unique Local (<code>FC00::/7</code>، مثل الـPrivate؛ القديم Site-Local <code>FEC0::/10</code> ملغي) – Loopback <code>::1</code> – Multicast <code>FF00::/8</code> (ما فيه Broadcast في IPv6) – Anycast (لأقرب جهاز).</li>
+<li><strong>EUI-64</strong>: يولّد الـInterface ID من الـMAC (يدخل <code>FFFE</code> في النص ويقلب البت السابع).</li>
+<li>لازم <code>ipv6 unicast-routing</code> على الراوتر عشان يوجّه IPv6.</li>
+</ul></div></details><details class="topic" id="t15" data-k="t15" data-d="fund"><summary><span class="tn">15</span><span class="tt">WAN</span><label class="done" onclick="event.stopPropagation()"><input type="checkbox" data-done="t15"> قرأته</label></summary><div class="tb"><ul>
+<li><strong>Leased Line</strong>: خط مخصص Point-to-Point من شركة الاتصالات (Full-duplex، سرعة ثابتة).</li>
+<li><strong>Metro Ethernet</strong>: WAN بتقنية Ethernet (E-Line, E-LAN, E-Tree).</li>
+<li><strong>MPLS</strong>: شبكة مزود الخدمة تستخدم Labels، تدعم أنواع Access كثيرة و QoS.</li>
+<li><strong>Internet VPN</strong>: DSL / Cable / 4G-5G / Fiber مع VPN فوقها.</li>
+</ul></div></details><details class="topic" id="t20" data-k="t20" data-d="fund"><summary><span class="tn">20</span><span class="tt">Data Center, Virtualization, Cloud</span><label class="done" onclick="event.stopPropagation()"><input type="checkbox" data-done="t20"> قرأته</label></summary><div class="tb"><ul>
+<li><strong>Data Center</strong>: سيرفرات، تخزين، شبكات، تبريد وطاقة احتياطية، أمن فيزيائي. أهدافه: Availability، Scalability، Security.</li>
+<li><strong>التصميم</strong>: Three-tier (Core / Distribution / Access) أو <strong>Spine-Leaf</strong> في الداتا سنتر الحديثة.</li>
+<li><strong>Virtualization</strong>: <strong>Hypervisor</strong> Type 1 (Bare-metal مثل ESXi) و Type 2 (فوق نظام تشغيل مثل VirtualBox)، وكل VM لها vNIC و vSwitch.</li>
+<li><strong>Cloud</strong>: خصائصه (On-demand، Broad access، Resource pooling، Elasticity، Measured service).</li>
+<li><strong>الخدمات</strong>: IaaS – PaaS – SaaS.</li>
+<li><strong>النشر</strong>: Public – Private – Hybrid – Community.</li>
+</ul></div></details></section>
+<section class="dom" id="dom-access" style="--c:var(--access)"><header class="domh"><h3>الوصول للشبكة</h3><span class="w">20% من الاختبار</span><div class="chips"><a class="chip" href="#lab-01">لاب 01</a><a class="chip" href="#lab-02">لاب 02</a><a class="chip" href="#lab-03">لاب 03</a><a class="chip" href="#lab-05">لاب 05</a><a class="chip" href="#lab-06">لاب 06</a><a class="chip" href="#lab-07">لاب 07</a><a class="chip" href="#lab-19">لاب 19</a></div></header><details class="topic" id="t3" data-k="t3" data-d="access"><summary><span class="tn">3</span><span class="tt">الـVLAN والـTrunk</span><label class="done" onclick="event.stopPropagation()"><input type="checkbox" data-done="t3"> قرأته</label></summary><div class="tb"><ul>
+<li><strong>VLAN</strong> تقسم السويتش إلى أكثر من Broadcast Domain → أمان أعلى، Broadcast أقل، إدارة وحل مشاكل أسهل، وQoS أفضل.</li>
+<li><strong>Normal Range</strong> 1–1005 (تنحفظ في <code>vlan.dat</code>)، <strong>Extended</strong> 1006–4094. VLAN 1 و 1002–1005 ما تنحذف.</li>
+<li><strong>الأنواع</strong>: Default (VLAN 1) – Data – Voice (للتلفون IP، الكمبيوتر untagged والتلفون tagged) – Management (للدخول على السويتش، الأفضل لا تكون VLAN 1) – Native (الترافيك غير الموسوم على الـTrunk، الأفضل غير VLAN 1).</li>
+<li><strong>Access Port</strong>: ينتمي لـVLAN واحدة. <strong>Trunk Port</strong>: يحمل عدة VLANs باستخدام <strong>802.1Q</strong>.</li>
+<li><strong>DTP</strong> يتفاوض على نوع المنفذ: <code>dynamic auto</code> (الافتراضي، ينتظر) – <code>dynamic desirable</code> (يبادر) – <code>trunk</code> – <code>access</code> – <code>nonegotiate</code> (يقفل DTP).</li>
+</ul></div></details><details class="topic" id="t4" data-k="t4" data-d="access"><summary><span class="tn">4</span><span class="tt">EtherChannel</span><label class="done" onclick="event.stopPropagation()"><input type="checkbox" data-done="t4"> قرأته</label></summary><div class="tb"><ul>
+<li>يجمع من 2 إلى 8 كيابل في رابط منطقي واحد → سرعة أعلى + Redundancy، والـSTP يشوفه كمنفذ واحد.</li>
+<li><strong>PAgP</strong> (Cisco): <code>desirable</code> / <code>auto</code>. <strong>LACP</strong> (IEEE 802.3ad): <code>active</code> / <code>passive</code>.</li>
+<li>شروط: نفس البروتوكول، نفس السرعة والـDuplex، نفس الـVLAN أو كلهم Trunk.</li>
+</ul></div></details><details class="topic" id="t5" data-k="t5" data-d="access"><summary><span class="tn">5</span><span class="tt">PoE و CDP/LLDP</span><label class="done" onclick="event.stopPropagation()"><input type="checkbox" data-done="t5"> قرأته</label></summary><div class="tb"><ul>
+<li><strong>PoE</strong>: الكيبل ينقل البيانات والكهرباء معاً (كاميرات، تلفونات IP، Access Points).</li>
+<li>802.3af (PoE) = 15.4W – 802.3at (PoE+) = 25.5W – Cisco UPoE = 60W.</li>
+<li><strong>CDP</strong> (Cisco) و <strong>LLDP</strong> (IEEE 802.1AB): يعرّفونك على الأجهزة المتصلة مباشرة. <code>show cdp neighbors detail</code>.</li>
+</ul></div></details><details class="topic" id="t6" data-k="t6" data-d="access"><summary><span class="tn">6</span><span class="tt">Spanning Tree Protocol (STP)</span><label class="done" onclick="event.stopPropagation()"><input type="checkbox" data-done="t6"> قرأته</label></summary><div class="tb"><ul>
+<li>يمنع الـLoops لما يكون فيه أكثر من مسار بين السويتشات (802.1D).</li>
+<li><strong>Bridge ID</strong> = Priority (افتراضي 32768) + VLAN ID + MAC. أقل BID يصير <strong>Root Bridge</strong>.</li>
+<li>كل Non-Root له <strong>Root Port</strong> واحد (أقل Cost للـRoot). كل رابط له <strong>Designated Port</strong> (Forwarding)، والباقي <strong>Blocking</strong>.</li>
+<li><strong>Cost</strong>: 10Mbps=100، 100Mbps=19، 1Gbps=4، 10Gbps=2.</li>
+<li><strong>الحالات</strong>: Blocking (20s) → Listening (15s) → Learning (15s) → Forwarding = تقريباً 50 ثانية.</li>
+<li><strong>RSTP</strong> (802.1w) أسرع بكثير. <strong>PVST+</strong> = Root لكل VLAN.</li>
+<li><strong>PortFast</strong>: المنفذ يدخل Forwarding فوراً (للأجهزة الطرفية فقط). <strong>BPDU Guard</strong>: يقفل المنفذ (err-disabled) إذا وصله BPDU.</li>
+</ul></div></details><details class="topic" id="t19" data-k="t19" data-d="access"><summary><span class="tn">19</span><span class="tt">الشبكات اللاسلكية (Wireless)</span><label class="done" onclick="event.stopPropagation()"><input type="checkbox" data-done="t19"> قرأته</label></summary><div class="tb"><ul>
+<li>معايير 802.11: a/b/g/n (Wi-Fi 4)/ac (Wi-Fi 5)/ax (Wi-Fi 6).</li>
+<li><strong>2.4GHz</strong>: مدى أبعد لكن 3 قنوات بدون تداخل فقط (1، 6، 11). <strong>5GHz</strong>: قنوات أكثر وتداخل أقل.</li>
+<li><strong>المصطلحات</strong>: SSID، BSS، ESS، IBSS (Ad-hoc).</li>
+<li><strong>المعماريات</strong>: Autonomous AP – Lightweight AP + <strong>WLC</strong> (عبر نفق CAPWAP) – Cloud-based (Meraki).</li>
+<li><strong>الأمان</strong>: لا تستخدم Open أو WEP أو TKIP. الأفضل <strong>WPA2/WPA3</strong> مع <strong>AES (CCMP/GCMP)</strong> و <strong>802.1X (Enterprise)</strong>، والـPSK فقط للبيوت والشركات الصغيرة.</li>
+<li><strong>WLC Setup</strong>: معالج Web على <code>192.168.1.1</code> من منفذ الـService ← إنشاء Admin ← إعدادات النظام و Management IP ← إنشاء الـSSID والأمان ← Apply وإعادة تشغيل.</li>
+</ul></div></details></section>
+<section class="dom" id="dom-connect" style="--c:var(--connect)"><header class="domh"><h3>الاتصال عبر IP</h3><span class="w">25% من الاختبار</span><div class="chips"><a class="chip" href="#lab-08">لاب 08</a><a class="chip" href="#lab-09">لاب 09</a><a class="chip" href="#lab-10">لاب 10</a><a class="chip" href="#lab-11">لاب 11</a><a class="chip" href="#lab-12">لاب 12</a><a class="chip" href="#lab-13">لاب 13</a></div></header><details class="topic" id="t7" data-k="t7" data-d="connect"><summary><span class="tn">7</span><span class="tt">الراوتر والـRouting</span><label class="done" onclick="event.stopPropagation()"><input type="checkbox" data-done="t7"> قرأته</label></summary><div class="tb"><ul>
+<li>يربط شبكات مختلفة (Layer 3) ويعتمد على <strong>Routing Table</strong>. إذا الوجهة مو موجودة بالجدول → يرمي الباكيت.</li>
+<li><strong>Static Routing</strong>: يدوي، مناسب للشبكات الصغيرة، AD = 1.</li>
+<li><code>ip route &lt;network&gt; &lt;mask&gt; &lt;next-hop | exit-interface&gt;</code></li>
+<li><strong>Default Route</strong>: <code>ip route 0.0.0.0 0.0.0.0 &lt;next-hop&gt;</code> (للإنترنت أو أي وجهة غير معروفة).</li>
+<li><strong>Floating Static Route</strong>: Static بـAD أعلى (مثلاً 200) يشتغل كـBackup لما المسار الأساسي يطيح.</li>
+<li><strong>Password Recovery</strong>: تغيير الـregister إلى <code>0x2142</code> من ROMMON لتجاهل الـstartup-config، ثم ترجيعه <code>0x2102</code>.</li>
+</ul>
+<h3>Administrative Distance (كل ما قل = أوثق)</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>المصدر</th>
+<th>AD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Connected</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Static</td>
+<td>1</td>
+</tr>
+<tr>
+<td>eBGP</td>
+<td>20</td>
+</tr>
+<tr>
+<td>EIGRP (internal)</td>
+<td>90</td>
+</tr>
+<tr>
+<td>OSPF</td>
+<td>110</td>
+</tr>
+<tr>
+<td>IS-IS</td>
+<td>115</td>
+</tr>
+<tr>
+<td>RIP</td>
+<td>120</td>
+</tr>
+<tr>
+<td>EIGRP (external)</td>
+<td>170</td>
+</tr>
+<tr>
+<td>iBGP</td>
+<td>200</td>
+</tr>
+</tbody>
+</table></div></div></details><details class="topic" id="t10" data-k="t10" data-d="connect"><summary><span class="tn">10</span><span class="tt">Dynamic Routing و OSPF</span><label class="done" onclick="event.stopPropagation()"><input type="checkbox" data-done="t10"> قرأته</label></summary><div class="tb"><ul>
+<li><strong>IGP</strong> داخل الـAS (RIP, EIGRP, OSPF, IS-IS) و <strong>EGP</strong> بين الـAS (BGP).</li>
+<li>Distance Vector (RIP – Hop count) / Link State (OSPF – Cost حسب السرعة) / Advanced DV (EIGRP).</li>
+<li><strong>OSPF</strong>: Open Standard، Link-State، AD = 110، Hello كل 10 ثواني و Dead 40 ثانية، Multicast <code>224.0.0.5</code> (كل الراوترات) و <code>224.0.0.6</code> (DR/BDR).</li>
+<li>عشان يصيرون Neighbors لازم يتطابق: Area ID، الـSubnet/Mask، Hello/Dead timers، Network type، Authentication.</li>
+<li>ثلاث جداول: Neighbor – Database (LSDB) – Routing.</li>
+<li><strong>Areas</strong>: Area 0 = Backbone، وكل المناطق الثانية لازم تتصل فيها. أنواع الراوترات: Internal، Backbone، <strong>ABR</strong> (بين مناطق)، <strong>ASBR</strong> (يربط مع بروتوكول ثاني).</li>
+<li><strong>DR/BDR</strong> تنتخب في شبكات Broadcast (Ethernet) حسب أعلى Priority ثم أعلى Router-ID. في Point-to-Point ما فيه انتخاب.</li>
+<li><strong>Router-ID</strong>: يدوي ← أعلى Loopback ← أعلى IP على منفذ فعلي.</li>
+</ul>
+<pre dir="ltr" class="code"><code>router ospf 1
+ router-id 1.1.1.1
+ network 192.168.1.0 0.0.0.255 area 0
+</code></pre></div></details><details class="topic" id="t11" data-k="t11" data-d="connect"><summary><span class="tn">11</span><span class="tt">FHRP (Gateway Redundancy)</span><label class="done" onclick="event.stopPropagation()"><input type="checkbox" data-done="t11"> قرأته</label></summary><div class="tb"><ul>
+<li><strong>HSRP</strong> (Cisco): Active/Standby، IP و MAC وهمي، Priority افتراضي 100 (الأعلى يكسب)، <code>preempt</code> عشان يرجع Active. Multicast <code>224.0.0.2</code> (v1) / <code>224.0.0.102</code> (v2).</li>
+<li><strong>VRRP</strong> (Standard): Master/Backup، Multicast <code>224.0.0.18</code>.</li>
+<li><strong>GLBP</strong> (Cisco): Redundancy + <strong>Load Balancing</strong>؛ AVG يرد على الـARP و AVFs يوجّهون الترافيك (Round-robin / Weighted / Host-dependent).</li>
+</ul></div></details></section>
+<section class="dom" id="dom-services" style="--c:var(--services)"><header class="domh"><h3>خدمات IP</h3><span class="w">10% من الاختبار</span><div class="chips"><a class="chip" href="#lab-17">لاب 17</a><a class="chip" href="#lab-18">لاب 18</a></div></header><details class="topic" id="t16" data-k="t16" data-d="services"><summary><span class="tn">16</span><span class="tt">NAT</span><label class="done" onclick="event.stopPropagation()"><input type="checkbox" data-done="t16"> قرأته</label></summary><div class="tb"><ul>
+<li>يحوّل IPs الخاصة إلى عامة.</li>
+<li><strong>Static NAT</strong>: Private واحد ↔ Public واحد (للسيرفرات).</li>
+<li><strong>Dynamic NAT</strong>: من Pool عناوين عامة.</li>
+<li><strong>PAT / Overload</strong>: كل الأجهزة تطلع بـIP عام واحد باختلاف الـPort (الأكثر استخداماً).</li>
+<li>لا تنسى <code>ip nat inside</code> و <code>ip nat outside</code> على المنافذ. التحقق: <code>show ip nat translations</code>.</li>
+</ul></div></details><details class="topic" id="t17" data-k="t17" data-d="services"><summary><span class="tn">17</span><span class="tt">خدمات IP: DNS, DHCP, NTP, Syslog, SNMP, SSH</span><label class="done" onclick="event.stopPropagation()"><input type="checkbox" data-done="t17"> قرأته</label></summary><div class="tb"><ul>
+<li><strong>DNS</strong>: يحول الاسم إلى IP (UDP/TCP 53). الراوتر يقدر يكون DNS: <code>ip dns server</code>، <code>ip name-server</code>، <code>ip host</code>.</li>
+<li><strong>DHCP على الراوتر</strong>: <code>ip dhcp excluded-address</code> ← <code>ip dhcp pool</code> ← <code>network</code> ← <code>default-router</code> ← <code>dns-server</code>.</li>
+<li><strong>NTP</strong>: يزامن الوقت بين الأجهزة (مهم للـLogs) – UDP 123.</li>
+<li><strong>Syslog</strong>: UDP 514، مستويات من 0 Emergency إلى 7 Debug.</li>
+<li><strong>SNMP</strong>: Manager + Agent + MIB، Polling أو Traps. v1/v2c غير آمنة (Community strings واضحة)، <strong>v3</strong> فيه تشفير و Authentication.</li>
+<li><strong>SSH</strong> بدل Telnet (Telnet غير مشفر، TCP 23؛ SSH مشفر TCP 22). الخطوات: hostname + domain name ← username ← RSA keys ← <code>ip ssh version 2</code> ← <code>transport input ssh</code> على الـvty.</li>
+</ul></div></details><details class="topic" id="t18" data-k="t18" data-d="services"><summary><span class="tn">18</span><span class="tt">QoS</span><label class="done" onclick="event.stopPropagation()"><input type="checkbox" data-done="t18"> قرأته</label></summary><div class="tb"><ul>
+<li>يعطي أولوية للترافيك الحساس (صوت وفيديو). الصوت يحتاج: Delay &lt; 150ms، Jitter &lt; 30ms، Loss &lt; 1%.</li>
+<li>الأدوات: Classification &amp; Marking (DSCP/CoS) – Queuing (مثل LLQ) – Policing و Shaping – Congestion avoidance (WRED).</li>
+</ul></div></details></section>
+<section class="dom" id="dom-security" style="--c:var(--security)"><header class="domh"><h3>أساسيات الأمن</h3><span class="w">15% من الاختبار</span><div class="chips"><a class="chip" href="#lab-04">لاب 04</a><a class="chip" href="#lab-14">لاب 14</a><a class="chip" href="#lab-15">لاب 15</a><a class="chip" href="#lab-16">لاب 16</a></div></header><details class="topic" id="t12" data-k="t12" data-d="security"><summary><span class="tn">12</span><span class="tt">أساسيات الأمن</span><label class="done" onclick="event.stopPropagation()"><input type="checkbox" data-done="t12"> قرأته</label></summary><div class="tb"><ul>
+<li><strong>CIA Triad</strong>: Confidentiality (السرية) – Integrity (سلامة البيانات) – Availability (التوفر).</li>
+<li>المصطلحات: Asset – Vulnerability (ثغرة) – Exploit (طريقة استغلال) – Threat (تهديد) – Attack – Risk – Countermeasure.</li>
+<li><strong>الهجمات</strong>: Passive (تجسس) و Active. أمثلة: DoS/DDoS، Sniffing، MITM، IP/ARP/DNS Spoofing، Password guessing، Social engineering.</li>
+<li><strong>Firewall</strong>: يفلتر ويتابع من بدأ الاتصال (Stateful). <strong>Zones</strong>: Inside – Outside – <strong>DMZ</strong> (للسيرفرات اللي يوصلها الإنترنت). <strong>NGFW</strong> يضيف Application control و IPS.</li>
+<li><strong>AAA</strong>: Authentication – Authorization – Accounting. <strong>TACACS+</strong> (Cisco، TCP 49، يشفر الباكيت كامل) و <strong>RADIUS</strong> (Standard، UDP 1812/1813، يشفر كلمة المرور فقط).</li>
+<li><strong>Password Policy</strong>: تعقيد، تاريخ كلمات المرور، أقصى/أدنى عمر، قفل الحساب بعد محاولات فاشلة، تشفير التخزين.</li>
+<li><strong>VPN</strong>: Confidentiality، Authentication، Integrity، Anti-replay. أنواعه: <strong>Site-to-Site</strong> (بين فروع، IPsec) و <strong>Remote Access</strong> (موظف من البيت).</li>
+</ul></div></details><details class="topic" id="t13" data-k="t13" data-d="security"><summary><span class="tn">13</span><span class="tt">أمن الطبقة الثانية (Layer 2 Security)</span><label class="done" onclick="event.stopPropagation()"><input type="checkbox" data-done="t13"> قرأته</label></summary><div class="tb"><ul>
+<li><strong>MAC Flooding</strong>: المهاجم يعبي جدول الـMAC عشان السويتش يصير يرسل لكل المنافذ. الحل: <strong>Port Security</strong>.</li>
+<li><strong>Port Security</strong>: يحدد عدد وأي MACs مسموح فيها على المنفذ.</li>
+<li>Violation: <code>shutdown</code> (الافتراضي، err-disabled) – <code>restrict</code> (يرمي ويسجل) – <code>protect</code> (يرمي بصمت).</li>
+<li><code>sticky</code> يتعلم الـMAC تلقائياً ويحفظه في الـrunning-config.</li>
+<li><strong>DHCP Spoofing</strong>: سيرفر DHCP مزيف يعطي نفسه Gateway. الحل: <strong>DHCP Snooping</strong> (المنافذ Untrusted افتراضياً، تعلّم منفذ السيرفر الحقيقي Trusted).</li>
+<li><strong>DHCP (DORA)</strong>: Discover → Offer → Request → Ack. السيرفر UDP 67 والعميل UDP 68.</li>
+<li><strong>ARP Spoofing</strong>: الحل <strong>Dynamic ARP Inspection (DAI)</strong> – يقارن الـARP بجدول DHCP Snooping Binding.</li>
+</ul></div></details><details class="topic" id="t14" data-k="t14" data-d="security"><summary><span class="tn">14</span><span class="tt">Access Control Lists (ACL)</span><label class="done" onclick="event.stopPropagation()"><input type="checkbox" data-done="t14"> قرأته</label></summary><div class="tb"><ul>
+<li>قواعد Permit/Deny تُقرأ من فوق لتحت، وأول تطابق يُطبق، وفي الآخر <strong>Implicit deny any</strong> (لازم Permit واحد على الأقل).</li>
+<li><strong>Standard</strong> (1–99، 1300–1999): يفلتر حسب <strong>Source IP</strong> فقط → حطه <strong>أقرب للوجهة</strong>.</li>
+<li><strong>Extended</strong> (100–199، 2000–2699): Source + Destination + Protocol + Port → حطه <strong>أقرب للمصدر</strong>.</li>
+<li><strong>Named ACL</strong>: باسم بدل رقم، وتقدر تعدل وتحذف أسطر بالأرقام التسلسلية.</li>
+<li>التطبيق: <code>ip access-group &lt;ACL&gt; in|out</code> على المنفذ.</li>
+</ul></div></details></section>
+<section class="dom" id="dom-auto" style="--c:var(--auto)"><header class="domh"><h3>الأتمتة والبرمجة</h3><span class="w">10% من الاختبار</span><div class="chips"></div></header><details class="topic" id="t21" data-k="t21" data-d="auto"><summary><span class="tn">21</span><span class="tt">SDN و Automation</span><label class="done" onclick="event.stopPropagation()"><input type="checkbox" data-done="t21"> قرأته</label></summary><div class="tb"><ul>
+<li><strong>SDN</strong> يفصل <strong>Control Plane</strong> (القرار) عن <strong>Data Plane</strong> (التوجيه)، مع <strong>Management Plane</strong>.</li>
+<li><strong>Controller</strong> مركزي يتواصل مع الأجهزة عبر <strong>Southbound API</strong> (OpenFlow، NETCONF) ومع التطبيقات عبر <strong>Northbound API</strong> (REST).</li>
+<li><strong>Cisco DNA Center</strong>: إدارة الشبكة كمؤسسة (Intent-based). <strong>SD-Access</strong> و <strong>SD-WAN</strong>.</li>
+<li><strong>Automation</strong>: يقلل الأخطاء البشرية والوقت. أدوات: <strong>Ansible</strong> (Agentless، YAML، Push)، <strong>Puppet</strong> و <strong>Chef</strong> (Agent-based، Pull). صيغ البيانات: <strong>JSON</strong> و YAML و XML. REST API يستخدم CRUD: GET/POST/PUT/PATCH/DELETE.</li>
+</ul></div></details></section>
+</div></section>
+
+<style>
+#labs{background:var(--pan)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:6px;background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:16px;text-decoration:none;transition:transform .15s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);outline:none;border-color:var(--c)}
+.num{font-family:"JetBrains Mono",monospace;font-weight:600;font-size:28px;line-height:1;color:var(--c)}
+.ct{font-weight:700;font-size:17px;line-height:1.4}
+.cd{font-size:14.5px;color:var(--mut);line-height:1.6;flex:1}
+.cm{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.st{margin-inline-start:auto;font-weight:700;color:var(--c)}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.filters button{font:inherit;font-size:14px;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button:focus-visible{outline:2px solid var(--cob);outline-offset:2px}
+</style>
+<section id="labs" class="band"><div class="wrap">
+<div class="sech"><div><h2>اللابات العملية</h2><p>ابدأ بالترتيب 01 ← 02 ← 07 ← 08 ← 09 ← 11، لأنها الأساس وكل لاب يبني على اللي قبله.</p></div>
+<div class="filters" id="filters"><button aria-pressed="true" data-f="all">الكل</button><button aria-pressed="false" data-f="access">الوصول</button><button aria-pressed="false" data-f="connect">الاتصال</button><button aria-pressed="false" data-f="security">الأمن</button><button aria-pressed="false" data-f="services">الخدمات</button><button aria-pressed="false" data-f="todo">ما طبقته</button></div></div>
+<div class="grid" id="grid">
+<a class="card" href="#lab-01" data-k="lab-01" data-d="access" style="--c:var(--access)"><span class="num">01</span><span class="ct">أساسيات السويتش وجدول الـMAC</span><span class="cd">أول شي تسويه مع أي سويتش جديد: تسميه، تحميه بكلمات مرور، تعطيه IP عشان تقدر تدخل عليه، وتشوف بعينك كيف يتعلم عناوين الـMAC من الأجهزة.</span><span class="cm"><span class="dot"></span>الوصول للشبكة<span class="st" data-st="lab-01"></span></span></a>
+<a class="card" href="#lab-02" data-k="lab-02" data-d="access" style="--c:var(--access)"><span class="num">02</span><span class="ct">الـVLAN والـTrunk</span><span class="cd">تقسم السويتش إلى شبكات منطقية (HR و IT) وتنقل الـVLANs كلها بين سويتشين على كيبل واحد اسمه Trunk.</span><span class="cm"><span class="dot"></span>الوصول للشبكة<span class="st" data-st="lab-02"></span></span></a>
+<a class="card" href="#lab-03" data-k="lab-03" data-d="access" style="--c:var(--access)"><span class="num">03</span><span class="ct">الـVoice VLAN</span><span class="cd">تلفون IP والكمبيوتر يشتركون في منفذ واحد، لكن صوت التلفون يمشي في VLAN لحاله عشان ياخذ أولوية.</span><span class="cm"><span class="dot"></span>الوصول للشبكة<span class="st" data-st="lab-03"></span></span></a>
+<a class="card" href="#lab-04" data-k="lab-04" data-d="security" style="--c:var(--security)"><span class="num">04</span><span class="ct">الدخول عن بعد: Telnet و SSH</span><span class="cd">تدير الأجهزة من كمبيوترك بدل كيبل الـConsole. تبدأ بـTelnet وبعدين تستبدله بـSSH المشفر.</span><span class="cm"><span class="dot"></span>أساسيات الأمن<span class="st" data-st="lab-04"></span></span></a>
+<a class="card" href="#lab-05" data-k="lab-05" data-d="access" style="--c:var(--access)"><span class="num">05</span><span class="ct">الـEtherChannel</span><span class="cd">تجمع 4 كيابل بين سويتشين في رابط منطقي واحد: سرعة أكبر، وإذا انقطع كيبل يكمل الباقي.</span><span class="cm"><span class="dot"></span>الوصول للشبكة<span class="st" data-st="lab-05"></span></span></a>
+<a class="card" href="#lab-06" data-k="lab-06" data-d="access" style="--c:var(--access)"><span class="num">06</span><span class="ct">اكتشاف الشبكة بـCDP و LLDP</span><span class="cd">تعرف وش الأجهزة المتصلة فيك ووش منافذها وعناوينها من الـCLI بدون ما تشوف الرسم.</span><span class="cm"><span class="dot"></span>الوصول للشبكة<span class="st" data-st="lab-06"></span></span></a>
+<a class="card" href="#lab-07" data-k="lab-07" data-d="access" style="--c:var(--access)"><span class="num">07</span><span class="ct">الـSpanning Tree</span><span class="cd">ثلاث سويتشات مربوطة على شكل مثلث تعمل Loop. تشوف كيف الـSTP يقفل منفذ عشان يمنع الـLoop، وتتحكم بمين يصير الـRoot.</span><span class="cm"><span class="dot"></span>الوصول للشبكة<span class="st" data-st="lab-07"></span></span></a>
+<a class="card" href="#lab-08" data-k="lab-08" data-d="connect" style="--c:var(--connect)"><span class="num">08</span><span class="ct">أساسيات الراوتر واسترجاع كلمة المرور</span><span class="cd">تجهز راوتر يربط شبكتين، وبعدين تتدرب على أهم موقف: نسيت كلمة المرور وتبي ترجع تدخل بدون ما تخسر الإعدادات.</span><span class="cm"><span class="dot"></span>الاتصال عبر IP<span class="st" data-st="lab-08"></span></span></a>
+<a class="card" href="#lab-09" data-k="lab-09" data-d="connect" style="--c:var(--connect)"><span class="num">09</span><span class="ct">الـStatic Routing (الرياض – المدينة – القصيم)</span><span class="cd">ثلاث راوترات ولكل واحد شبكته. تعلّم كل راوتر طريق الشبكات الثانية بيدك، وتستخدم Default Route للراوتر اللي له طريق واحد بس.</span><span class="cm"><span class="dot"></span>الاتصال عبر IP<span class="st" data-st="lab-09"></span></span></a>
+<a class="card" href="#lab-10" data-k="lab-10" data-d="connect" style="--c:var(--connect)"><span class="num">10</span><span class="ct">الـIPv6 والـStatic Routing</span><span class="cd">نفس شبكة اللاب 09 لكن بعناوين IPv6: تتعلم شكل العنوان والـLink-Local والـSLAAC.</span><span class="cm"><span class="dot"></span>الاتصال عبر IP<span class="st" data-st="lab-10"></span></span></a>
+<a class="card" href="#lab-11" data-k="lab-11" data-d="connect" style="--c:var(--connect)"><span class="num">11</span><span class="ct">الـOSPF (منطقة واحدة)</span><span class="cd">بدل ما تكتب المسارات بيدك، الراوترات تتكلم مع بعض وتتبادل الشبكات تلقائياً.</span><span class="cm"><span class="dot"></span>الاتصال عبر IP<span class="st" data-st="lab-11"></span></span></a>
+<a class="card" href="#lab-12" data-k="lab-12" data-d="connect" style="--c:var(--connect)"><span class="num">12</span><span class="ct">الـFloating Static Route</span><span class="cd">مسار احتياطي مخفي (AD = 200) ما يشتغل إلا إذا طاح المسار الأساسي اللي جاي من OSPF.</span><span class="cm"><span class="dot"></span>الاتصال عبر IP<span class="st" data-st="lab-12"></span></span></a>
+<a class="card" href="#lab-13" data-k="lab-13" data-d="connect" style="--c:var(--connect)"><span class="num">13</span><span class="ct">الـHSRP و VRRP و GLBP</span><span class="cd">راوترين يشتركون في Gateway وهمي واحد (192.168.1.254). إذا طاح الأساسي يستلم الثاني بدون ما يحس المستخدم.</span><span class="cm"><span class="dot"></span>الاتصال عبر IP<span class="st" data-st="lab-13"></span></span></a>
+<a class="card" href="#lab-14" data-k="lab-14" data-d="security" style="--c:var(--security)"><span class="num">14</span><span class="ct">الـPort Security</span><span class="cd">تحدد أي جهاز مسموح له يتصل بكل منفذ، فإذا وصل جهاز غريب يتقفل المنفذ أو يترمى ترافيكه.</span><span class="cm"><span class="dot"></span>أساسيات الأمن<span class="st" data-st="lab-14"></span></span></a>
+<a class="card" href="#lab-15" data-k="lab-15" data-d="security" style="--c:var(--security)"><span class="num">15</span><span class="ct">الـDHCP Snooping و DAI</span><span class="cd">تحط سيرفر DHCP مزيف وتشوف كيف يخرب الشبكة، وبعدين تحمي السويتش بحيث ما يقبل DHCP إلا من المنفذ الموثوق.</span><span class="cm"><span class="dot"></span>أساسيات الأمن<span class="st" data-st="lab-15"></span></span></a>
+<a class="card" href="#lab-16" data-k="lab-16" data-d="security" style="--c:var(--security)"><span class="num">16</span><span class="ct">الـAccess Control Lists</span><span class="cd">قوائم تسمح أو تمنع ترافيك معين: تمنع جهاز من شبكة، أو تمنع Telnet بس، أو تسمح بالويب بس.</span><span class="cm"><span class="dot"></span>أساسيات الأمن<span class="st" data-st="lab-16"></span></span></a>
+<a class="card" href="#lab-17" data-k="lab-17" data-d="services" style="--c:var(--services)"><span class="num">17</span><span class="ct">الـNAT والـPAT</span><span class="cd">أجهزة الشركة عندها عناوين خاصة ما تطلع للإنترنت. الـNAT يحولها لعناوين عامة.</span><span class="cm"><span class="dot"></span>خدمات IP<span class="st" data-st="lab-17"></span></span></a>
+<a class="card" href="#lab-18" data-k="lab-18" data-d="services" style="--c:var(--services)"><span class="num">18</span><span class="ct">الـDHCP والـRelay والـDNS</span><span class="cd">الراوتر يوزع العناوين تلقائياً حتى لشبكة ثانية خلف راوتر ثاني، وتفتح المواقع بالاسم بدل الـIP.</span><span class="cm"><span class="dot"></span>خدمات IP<span class="st" data-st="lab-18"></span></span></a>
+<a class="card" href="#lab-19" data-k="lab-19" data-d="access" style="--c:var(--access)"><span class="num">19</span><span class="ct">الشبكة اللاسلكية مع WLC</span><span class="cd">تبني شبكة Wi-Fi بطريقة الشركات: Access Point خفيف تتحكم فيه وحدة تحكم مركزية (WLC).</span><span class="cm"><span class="dot"></span>الوصول للشبكة<span class="st" data-st="lab-19"></span></span></a>
+</div>
+<p id="none" hidden>ما فيه نتائج. جرّب كلمة ثانية.</p>
+</div></section>
+
+<style>
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:20px;align-items:start}
+.tool{border:1px solid var(--line);border-radius:14px;padding:20px}
+.tool label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+.tool input,.tool select{font:inherit;font-size:16px;font-family:"JetBrains Mono",monospace;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);direction:ltr;text-align:left}
+.tool input:focus,.tool select:focus{outline:2px solid var(--cob);outline-offset:1px}
+.pre{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.pre button{font:inherit;font-size:13px;font-family:"JetBrains Mono",monospace;min-height:36px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--pan);color:var(--ink);cursor:pointer}
+.big{font-family:"JetBrains Mono",monospace;font-size:clamp(24px,3.4vw,34px);font-weight:600;color:var(--cob);direction:ltr;text-align:right;line-height:1.2;margin:10px 0 4px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:12px 0 0;font-size:15px}
+.kv dt{color:var(--mut)}.kv dd{margin:0;font-family:"JetBrains Mono",monospace;direction:ltr;text-align:right;overflow-wrap:anywhere}
+.bits{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;direction:ltr;margin-top:10px}
+.bits button{font-family:"JetBrains Mono",monospace;font-size:20px;font-weight:600;min-height:52px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;padding:0}
+.bits button[aria-pressed=true]{background:var(--cob);color:#fff;border-color:var(--cob)}
+.bits small{display:block;font-size:11px;font-weight:400;opacity:.75}
+.err{color:var(--security);font-size:14px;min-height:1.5em;margin:4px 0 0}
+</style>
+<section id="tools" class="band"><div class="wrap">
+<div class="sech"><div><h2>أدوات تتدرب عليها</h2><p>حاسبة Subnetting تعرض لك كل شي عن الشبكة، ومحوّل Binary تقلب فيه البتات بيدك وتشوف القيمة.</p></div></div>
+<div class="tools">
+<div class="tool"><h3>حاسبة الـSubnet</h3>
+<label for="ip">العنوان مع الـCIDR</label><input id="ip" value="192.168.1.130/26" autocomplete="off" spellcheck="false">
+<div class="pre" id="ipre"><button>10.0.0.77/8</button><button>172.16.45.9/20</button><button>192.168.1.130/26</button><button>50.1.1.1/30</button></div>
+<div class="big" id="sres"></div><p class="err" id="serr"></p>
+<dl class="kv" id="skv"></dl></div>
+<div class="tool"><h3>محوّل الـBinary</h3>
+<label for="dec">رقم من 0 إلى 255 (Octet)</label><input id="dec" type="number" min="0" max="255" value="192">
+<div class="bits" id="bits"></div>
+<div class="big" id="bres"></div>
+<p class="err" id="berr"></p>
+<p style="margin:6px 0 0;font-size:14px;color:var(--mut)">اضغط أي بت عشان تقلبه. القيم من اليسار: 128 64 32 16 8 4 2 1.</p></div>
+</div></div></section>
+
+<style>
+#quiz{background:var(--pan)}
+.qbox{max-width:760px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px)}
+.qmeta{display:flex;justify-content:space-between;font-size:14px;color:var(--mut)}
+.qbar{height:6px;background:var(--line);border-radius:3px;margin:8px 0 16px;overflow:hidden}
+.qbar i{display:block;height:100%;background:var(--cob);transition:width .3s}
+#qq{font-size:19px;font-weight:700;margin:0 0 14px;line-height:1.6}
+.opts{display:grid;gap:8px}
+.opts button{font:inherit;text-align:start;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer}
+.opts button:hover:not(:disabled){border-color:var(--cob)}
+.opts button:focus-visible{outline:2px solid var(--cob);outline-offset:2px}
+.opts .right{border-color:var(--access);background:color-mix(in srgb,var(--access) 14%,var(--bg))}
+.opts .wrong{border-color:var(--security);background:color-mix(in srgb,var(--security) 12%,var(--bg))}
+#qx{margin:14px 0 0;font-size:15px;color:var(--mut);min-height:1.6em}
+.qnav{display:flex;gap:8px;margin-top:14px}
+.qnav button{font:inherit;min-height:44px;padding:8px 18px;border-radius:10px;border:0;background:var(--cob);color:#fff;cursor:pointer}
+.qnav button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.qnav button:disabled{opacity:.4;cursor:default}
+</style>
+<section id="quiz" class="band"><div class="wrap">
+<div class="sech"><div><h2>اختبر نفسك</h2><p>20 سؤال من كل المحاور. بعد كل إجابة يطلع لك الشرح.</p></div></div>
+<div class="qbox"><div class="qmeta"><span id="qn"></span><span id="qs"></span></div><div class="qbar"><i id="qb"></i></div>
+<p id="qq"></p><div class="opts" id="qo"></div><p id="qx" aria-live="polite"></p>
+<div class="qnav"><button id="qnext" disabled>السؤال التالي</button><button class="ghost" id="qre">ابدأ من جديد</button></div></div>
+</div></section>
+</main>
+
+<style>
+.lab{--c:var(--cob)}
+.labtop{background:var(--c);color:#fff}
+.labtop>*{max-width:1240px;margin-inline:auto}
+.back{display:inline-block;text-decoration:none;font-size:15px;opacity:.9;margin-bottom:10px;min-height:32px}
+.lnum{display:block;font-family:"JetBrains Mono",monospace;font-weight:600;font-size:15px;opacity:.85}
+.en{margin:0 0 14px;opacity:.85;font-size:15px;text-align:start}
+.done.dbig{color:#fff;font-size:16px;background:rgba(0,0,0,.18);padding:10px 14px;border-radius:10px;display:inline-flex}
+.done.dbig input{accent-color:var(--yel)}
+.labbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px 40px;max-width:calc(1240px + 10vw);margin-inline:auto}
+.why h3,.how h3,.guide>h3{color:var(--c)}
+.why p{margin:0 0 18px}
+.ok{background:color-mix(in srgb,var(--c) 10%,var(--bg));border-inline-start:3px solid var(--c);padding:10px 14px;border-radius:0 8px 8px 0}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:10px 0 10px 0;padding-inline-start:48px;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:9px;width:32px;height:32px;border-radius:50%;background:var(--c);color:#fff;font:600 15px/32px "JetBrains Mono",monospace;text-align:center}
+.guide{background:var(--pan)}
+.guide>*{max-width:1000px;margin-inline:auto}
+.hint{color:var(--mut);font-size:15px}
+.md{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px);font-family:"IBM Plex Sans Arabic",sans-serif;text-align:left;line-height:1.6}
+.md h2{font-size:21px;margin:26px 0 10px;color:var(--c)}
+.md h2:first-child{margin-top:0}
+.md h3{font-size:17px;margin:18px 0 8px}
+.md th,.md td{text-align:left}
+.copy{position:absolute;top:8px;right:8px;font:600 12px "IBM Plex Sans Arabic",sans-serif;min-height:30px;padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--cob)}
+pre.code{padding-top:40px!important}
+.pager{display:flex;justify-content:space-between;margin-top:20px;font-size:16px}
+.pager a{text-decoration:none;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+@media(max-width:760px){.labbody{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div id="labviews">
+<article class="lab" id="lab-01" hidden style="--c:var(--access)">
+<div class="labtop band"><a class="back" href="#labs">← كل اللابات</a>
+<span class="lnum">لاب 01</span><h2>أساسيات السويتش وجدول الـMAC</h2><p class="en" dir="ltr">Lab 01 – Basic Switch Configuration &amp; MAC Address Table</p>
+<label class="done dbig"><input type="checkbox" data-done="lab-01"> طبّقت هذا اللاب</label></div>
+<div class="band labbody"><div class="why"><h3>الفكرة</h3><p>أول شي تسويه مع أي سويتش جديد: تسميه، تحميه بكلمات مرور، تعطيه IP عشان تقدر تدخل عليه، وتشوف بعينك كيف يتعلم عناوين الـMAC من الأجهزة.</p>
+<h3>الأجهزة</h3><p>سويتش 2960 واحد + 2 كمبيوتر + كيبل Console</p><h3>علامة النجاح</h3><p class="ok">يطلع الـMAC حق كل جهاز مقابل منفذه، وكلمات المرور مشفرة في show running-config.</p></div>
+<div class="how"><h3>خطوات التطبيق</h3><ol class="steps"><li>حط السويتش وجهازين ووصلهم على Fa0/1 و Fa0/2.</li><li>أعطِ PC1 العنوان 192.168.1.10 و PC2 العنوان 192.168.1.11 بماسك 255.255.255.0.</li><li>افتح CLI السويتش واكتب أوامر الإعداد: الاسم، enable secret، كلمة مرور الـconsole والـvty.</li><li>أعطِ interface vlan 1 العنوان 192.168.1.2 وسوّ له no shutdown.</li><li>احفظ بـ copy running-config startup-config.</li><li>سوّ ping بين الجهازين ثم شغل show mac address-table.</li></ol></div></div>
+<div class="band guide"><h3>الدليل الكامل والأوامر</h3><p class="hint">الأوامر بالإنجليزي كما تكتبها في الـCLI. اضغط «نسخ» فوق أي كود، والأفضل تكتبها بيدك عشان تحفظها.</p>
+<div class="md" dir="ltr"><p><strong>Topics:</strong> CLI modes, hostname, passwords, banner, management SVI, saving config, MAC address table
+<strong>Tool:</strong> Cisco Packet Tracer</p>
+<h2>Objective</h2>
+<p>Secure a new Cisco switch, give it a management IP, and observe how it learns MAC addresses.</p>
+<h2>Topology</h2>
+<pre dir="ltr" class="code"><code> PC1 ----Fa0/1-[ SW1 ]-Fa0/2---- PC2
+                  |
+               Console
+                  |
+                 PC0 (admin)
+</code></pre>
+<h2>Addressing</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Device</th>
+<th>Interface</th>
+<th>IP Address</th>
+<th>Mask</th>
+<th>Gateway</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SW1</td>
+<td>VLAN 1</td>
+<td>192.168.1.2</td>
+<td>255.255.255.0</td>
+<td>192.168.1.1</td>
+</tr>
+<tr>
+<td>PC1</td>
+<td>NIC</td>
+<td>192.168.1.10</td>
+<td>255.255.255.0</td>
+<td>192.168.1.1</td>
+</tr>
+<tr>
+<td>PC2</td>
+<td>NIC</td>
+<td>192.168.1.11</td>
+<td>255.255.255.0</td>
+<td>192.168.1.1</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Configuration – SW1</h2>
+<pre dir="ltr" class="code"><code>enable
+configure terminal
+hostname SW1
+no ip domain-lookup
+enable secret class123
+banner motd # Authorized access only! #
+
+line console 0
+ password cisco123
+ login
+ logging synchronous
+ exit
+
+line vty 0 15
+ password cisco123
+ login
+ exit
+
+service password-encryption
+
+interface vlan 1
+ ip address 192.168.1.2 255.255.255.0
+ no shutdown
+ exit
+ip default-gateway 192.168.1.1
+
+! MAC table tuning
+mac address-table aging-time 360
+end
+copy running-config startup-config
+</code></pre>
+<h2>Verification</h2>
+<pre dir="ltr" class="code"><code>show running-config
+show ip interface brief
+show interfaces status
+show mac address-table
+show mac address-table dynamic
+show mac address-table count
+show mac address-table aging-time
+</code></pre>
+<ol>
+<li>Ping PC1 → PC2, then run <code>show mac address-table</code> – both MACs appear on Fa0/1 and Fa0/2.</li>
+<li><code>clear mac address-table dynamic</code> → table empties → ping again → entries return.</li>
+<li>Log out and back in to confirm console and enable passwords are required.</li>
+</ol>
+<h2>Expected Result</h2>
+<ul>
+<li>Passwords are encrypted in <code>show running-config</code> (type 7 / type 5 for secret).</li>
+<li>Switch is reachable at 192.168.1.2 from both PCs.</li>
+<li>The MAC table maps each PC MAC to its port.</li>
+</ul></div>
+<nav class="pager"><span></span><a href="#lab-02">لاب 02 ←</a></nav></div></article>
+<article class="lab" id="lab-02" hidden style="--c:var(--access)">
+<div class="labtop band"><a class="back" href="#labs">← كل اللابات</a>
+<span class="lnum">لاب 02</span><h2>الـVLAN والـTrunk</h2><p class="en" dir="ltr">Lab 02 – VLANs &amp; 802.1Q Trunking</p>
+<label class="done dbig"><input type="checkbox" data-done="lab-02"> طبّقت هذا اللاب</label></div>
+<div class="band labbody"><div class="why"><h3>الفكرة</h3><p>تقسم السويتش إلى شبكات منطقية (HR و IT) وتنقل الـVLANs كلها بين سويتشين على كيبل واحد اسمه Trunk.</p>
+<h3>الأجهزة</h3><p>2 سويتش 2960 + 4 كمبيوترات</p><h3>علامة النجاح</h3><p class="ok">PC1 يوصل لـPC3 (نفس الـVLAN)، و PC1 ما يوصل لـPC2. والأمر show interfaces trunk يعرض المنفذ Trunk.</p></div>
+<div class="how"><h3>خطوات التطبيق</h3><ol class="steps"><li>وصل SW1 و SW2 بكيبل على Gi0/1.</li><li>أنشئ VLAN 10 باسم HR و VLAN 20 باسم IT و VLAN 99 للـNative على السويتشين.</li><li>حط المنافذ Fa0/1-2 في VLAN 10 و Fa0/3-4 في VLAN 20 (switchport mode access).</li><li>حوّل Gi0/1 إلى Trunk وغيّر الـNative VLAN إلى 99.</li><li>أعطِ الكمبيوترات عناوين حسب جدول اللاب.</li><li>جرب الـping داخل نفس الـVLAN وبين VLANs مختلفة.</li></ol></div></div>
+<div class="band guide"><h3>الدليل الكامل والأوامر</h3><p class="hint">الأوامر بالإنجليزي كما تكتبها في الـCLI. اضغط «نسخ» فوق أي كود، والأفضل تكتبها بيدك عشان تحفظها.</p>
+<div class="md" dir="ltr"><p><strong>Topics:</strong> VLAN creation, access ports, trunk ports, native VLAN, allowed VLANs
+<strong>Tool:</strong> Cisco Packet Tracer (2960 switches)</p>
+<h2>Objective</h2>
+<p>Create HR and IT VLANs on two switches and carry both across a single trunk link.</p>
+<h2>Topology</h2>
+<pre dir="ltr" class="code"><code> PC1(HR) Fa0/1 ─┐                     ┌─ Fa0/1 PC3(HR)
+ PC2(IT) Fa0/3 ─[ SW1 ]─Gi0/1════Gi0/1─[ SW2 ]─ Fa0/3 PC4(IT)
+                        802.1Q trunk
+</code></pre>
+<h2>VLAN &amp; Addressing Table</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>VLAN</th>
+<th>Name</th>
+<th>Subnet</th>
+<th>Ports</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>HR</td>
+<td>192.168.10.0/24</td>
+<td>Fa0/1–2</td>
+</tr>
+<tr>
+<td>20</td>
+<td>IT</td>
+<td>192.168.20.0/24</td>
+<td>Fa0/3–4</td>
+</tr>
+<tr>
+<td>99</td>
+<td>NATIVE</td>
+<td>—</td>
+<td>trunk native</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>PC</th>
+<th>VLAN</th>
+<th>IP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PC1</td>
+<td>10</td>
+<td>192.168.10.1</td>
+</tr>
+<tr>
+<td>PC3</td>
+<td>10</td>
+<td>192.168.10.2</td>
+</tr>
+<tr>
+<td>PC2</td>
+<td>20</td>
+<td>192.168.20.1</td>
+</tr>
+<tr>
+<td>PC4</td>
+<td>20</td>
+<td>192.168.20.2</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Configuration – SW1 (repeat on SW2 with <code>hostname SW2</code>)</h2>
+<pre dir="ltr" class="code"><code>enable
+configure terminal
+hostname SW1
+vlan 10
+ name HR
+vlan 20
+ name IT
+vlan 99
+ name NATIVE
+ exit
+
+interface range fa0/1-2
+ switchport mode access
+ switchport access vlan 10
+ exit
+interface range fa0/3-4
+ switchport mode access
+ switchport access vlan 20
+ exit
+
+interface gi0/1
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,99
+ exit
+end
+copy running-config startup-config
+</code></pre>
+<blockquote>
+<p>On a multilayer switch (3560/3650) add <code>switchport trunk encapsulation dot1q</code> <strong>before</strong> <code>switchport mode trunk</code>. The 2960 only supports 802.1Q so the command does not exist there.</p>
+</blockquote>
+<h2>Verification</h2>
+<pre dir="ltr" class="code"><code>show vlan brief
+show interfaces trunk
+show interfaces gi0/1 switchport
+show vlan id 10
+show mac address-table
+</code></pre>
+<ul>
+<li>PC1 → PC3 ping ✅ (same VLAN across the trunk)</li>
+<li>PC1 → PC2 ping ❌ (different VLANs need a router – inter-VLAN routing)</li>
+</ul>
+<h2>Extra (DTP experiment)</h2>
+<p>Set SW1 Gi0/1 to <code>switchport mode dynamic auto</code> and SW2 Gi0/1 to <code>dynamic auto</code> → no trunk forms. Change one side to <code>dynamic desirable</code> → trunk forms. Record the result with <code>show interfaces trunk</code>.</p></div>
+<nav class="pager"><a href="#lab-01">→ لاب 01</a><a href="#lab-03">لاب 03 ←</a></nav></div></article>
+<article class="lab" id="lab-03" hidden style="--c:var(--access)">
+<div class="labtop band"><a class="back" href="#labs">← كل اللابات</a>
+<span class="lnum">لاب 03</span><h2>الـVoice VLAN</h2><p class="en" dir="ltr">Lab 03 – Voice VLAN</p>
+<label class="done dbig"><input type="checkbox" data-done="lab-03"> طبّقت هذا اللاب</label></div>
+<div class="band labbody"><div class="why"><h3>الفكرة</h3><p>تلفون IP والكمبيوتر يشتركون في منفذ واحد، لكن صوت التلفون يمشي في VLAN لحاله عشان ياخذ أولوية.</p>
+<h3>الأجهزة</h3><p>سويتش 2960 + IP Phone 7960 + كمبيوتر</p><h3>علامة النجاح</h3><p class="ok">show interfaces fa0/1 switchport يعرض Access VLAN 10 و Voice VLAN 20.</p></div>
+<div class="how"><h3>خطوات التطبيق</h3><ol class="steps"><li>وصل الكمبيوتر بالتلفون، والتلفون بمنفذ Fa0/1.</li><li>شغّل التلفون من تبويب Physical (وصل الـpower adapter).</li><li>أنشئ VLAN 10 للبيانات و VLAN 20 للصوت.</li><li>على Fa0/1: switchport access vlan 10 و switchport voice vlan 20.</li></ol></div></div>
+<div class="band guide"><h3>الدليل الكامل والأوامر</h3><p class="hint">الأوامر بالإنجليزي كما تكتبها في الـCLI. اضغط «نسخ» فوق أي كود، والأفضل تكتبها بيدك عشان تحفظها.</p>
+<div class="md" dir="ltr"><p><strong>Topics:</strong> Data vs voice VLAN, IP phone with built-in switch, PoE
+<strong>Tool:</strong> Cisco Packet Tracer (2960 switch, IP Phone 7960, PC)</p>
+<h2>Objective</h2>
+<p>Connect a PC through an IP phone to one switch port, keeping PC traffic in VLAN 10 and voice traffic in VLAN 20.</p>
+<h2>Topology</h2>
+<pre dir="ltr" class="code"><code> PC ── IP Phone ── Fa0/1 [ SW1 ]
+ (data VLAN 10)  (voice VLAN 20)
+</code></pre>
+<blockquote>
+<p>In Packet Tracer, power the phone by connecting the power adapter in the Physical tab, or use a PoE switch.</p>
+</blockquote>
+<h2>Configuration – SW1</h2>
+<pre dir="ltr" class="code"><code>enable
+configure terminal
+vlan 10
+ name DATA
+vlan 20
+ name VOICE
+ exit
+interface fa0/1
+ switchport mode access
+ switchport access vlan 10
+ switchport voice vlan 20
+ mls qos trust cos
+ spanning-tree portfast
+ exit
+end
+</code></pre>
+<blockquote>
+<p><code>mls qos trust cos</code> may not be accepted on every Packet Tracer model – skip it if rejected.</p>
+</blockquote>
+<h2>Verification</h2>
+<pre dir="ltr" class="code"><code>show interfaces fa0/1 switchport
+show vlan brief
+</code></pre>
+<p>Expected output in <code>show interfaces fa0/1 switchport</code>:
+- <code>Access Mode VLAN: 10 (DATA)</code>
+- <code>Voice VLAN: 20 (VOICE)</code></p></div>
+<nav class="pager"><a href="#lab-02">→ لاب 02</a><a href="#lab-04">لاب 04 ←</a></nav></div></article>
+<article class="lab" id="lab-04" hidden style="--c:var(--security)">
+<div class="labtop band"><a class="back" href="#labs">← كل اللابات</a>
+<span class="lnum">لاب 04</span><h2>الدخول عن بعد: Telnet و SSH</h2><p class="en" dir="ltr">Lab 04 – Remote Management: Telnet vs SSH</p>
+<label class="done dbig"><input type="checkbox" data-done="lab-04"> طبّقت هذا اللاب</label></div>
+<div class="band labbody"><div class="why"><h3>الفكرة</h3><p>تدير الأجهزة من كمبيوترك بدل كيبل الـConsole. تبدأ بـTelnet وبعدين تستبدله بـSSH المشفر.</p>
+<h3>الأجهزة</h3><p>راوتر 2911 + سويتش 2960 + كمبيوتر</p><h3>علامة النجاح</h3><p class="ok">الـSSH يشتغل والـTelnet على الراوتر يرفض. وفي Simulation تشوف كلمة مرور Telnet مكشوفة.</p></div>
+<div class="how"><h3>خطوات التطبيق</h3><ol class="steps"><li>جهز العناوين: الراوتر 192.168.1.1، السويتش 192.168.1.2، الكمبيوتر 192.168.1.10.</li><li>على السويتش فعل Telnet على line vty بكلمة مرور، وجرب telnet 192.168.1.2 من الكمبيوتر.</li><li>على الراوتر: ip domain-name، ثم username و secret، ثم crypto key generate rsa.</li><li>فعّل ip ssh version 2، وعلى الـvty: login local و transport input ssh.</li><li>من الكمبيوتر: ssh -l admin 192.168.1.1.</li></ol></div></div>
+<div class="band guide"><h3>الدليل الكامل والأوامر</h3><p class="hint">الأوامر بالإنجليزي كما تكتبها في الـCLI. اضغط «نسخ» فوق أي كود، والأفضل تكتبها بيدك عشان تحفظها.</p>
+<div class="md" dir="ltr"><p><strong>Topics:</strong> VTY lines, management SVI, local user database, RSA keys, SSHv2
+<strong>Tool:</strong> Cisco Packet Tracer (2911 router, 2960 switch, PC)</p>
+<h2>Objective</h2>
+<p>Enable Telnet on a switch, then replace it with secure SSHv2 on a router, and compare the two.</p>
+<h2>Topology</h2>
+<pre dir="ltr" class="code"><code> PC1 ── Fa0/1 [ SW1 ] Gi0/1 ── G0/0 [ R1 ]
+</code></pre>
+<h2>Addressing</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Device</th>
+<th>Interface</th>
+<th>IP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>G0/0</td>
+<td>192.168.1.1/24</td>
+</tr>
+<tr>
+<td>SW1</td>
+<td>VLAN 1</td>
+<td>192.168.1.2/24</td>
+</tr>
+<tr>
+<td>PC1</td>
+<td>NIC</td>
+<td>192.168.1.10/24, GW 192.168.1.1</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Part A – Telnet on SW1</h2>
+<pre dir="ltr" class="code"><code>enable
+configure terminal
+hostname SW1
+enable secret class123
+line vty 0 4
+ password telnet123
+ login
+ transport input telnet
+ exit
+interface vlan 1
+ ip address 192.168.1.2 255.255.255.0
+ no shutdown
+ exit
+ip default-gateway 192.168.1.1
+end
+</code></pre>
+<p>From PC1 Command Prompt: <code>telnet 192.168.1.2</code></p>
+<h2>Part B – SSH on R1</h2>
+<pre dir="ltr" class="code"><code>enable
+configure terminal
+hostname R1
+interface g0/0
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+ exit
+ip domain-name ccnalab.local
+username admin secret Admin@123
+enable secret class123
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+ip ssh time-out 60
+ip ssh authentication-retries 3
+line vty 0 4
+ login local
+ transport input ssh
+ exit
+end
+copy running-config startup-config
+</code></pre>
+<blockquote>
+<p>Use <code>modulus 2048</code> on real equipment. 1024 is the minimum for SSHv2.</p>
+</blockquote>
+<p>From PC1: <code>ssh -l admin 192.168.1.1</code></p>
+<h2>Verification</h2>
+<pre dir="ltr" class="code"><code>show ip ssh
+show ssh
+show users
+show running-config | section line vty
+</code></pre>
+<ul>
+<li><code>telnet 192.168.1.1</code> to R1 now fails (only SSH allowed) ✅</li>
+<li>Optional: in Simulation mode, capture a Telnet packet and an SSH packet and compare – Telnet shows the password in clear text, SSH is encrypted.</li>
+</ul></div>
+<nav class="pager"><a href="#lab-03">→ لاب 03</a><a href="#lab-05">لاب 05 ←</a></nav></div></article>
+<article class="lab" id="lab-05" hidden style="--c:var(--access)">
+<div class="labtop band"><a class="back" href="#labs">← كل اللابات</a>
+<span class="lnum">لاب 05</span><h2>الـEtherChannel</h2><p class="en" dir="ltr">Lab 05 – EtherChannel (PAgP, LACP, Layer 2 &amp; Layer 3)</p>
+<label class="done dbig"><input type="checkbox" data-done="lab-05"> طبّقت هذا اللاب</label></div>
+<div class="band labbody"><div class="why"><h3>الفكرة</h3><p>تجمع 4 كيابل بين سويتشين في رابط منطقي واحد: سرعة أكبر، وإذا انقطع كيبل يكمل الباقي.</p>
+<h3>الأجهزة</h3><p>2 سويتش 2960 (الجزء الأول) و 2 سويتش 3560 (الجزء الثاني)</p><h3>علامة النجاح</h3><p class="ok">يظهر Po1 بحالة SU أو RU والمنافذ عليها P. وإذا قفلت كيبل يستمر الـping.</p></div>
+<div class="how"><h3>خطوات التطبيق</h3><ol class="steps"><li>وصل 4 كيابل بين السويتشين على Fa0/1 إلى Fa0/4.</li><li>الجزء الأول: channel-group 1 mode desirable في جهة و auto في الجهة الثانية (PAgP).</li><li>الجزء الثاني على 3560: no switchport ثم channel-group 1 mode active و passive (LACP).</li><li>أعطِ Port-channel 1 عنوان IP في الجزء الثاني.</li><li>شغل show etherchannel summary.</li></ol></div></div>
+<div class="band guide"><h3>الدليل الكامل والأوامر</h3><p class="hint">الأوامر بالإنجليزي كما تكتبها في الـCLI. اضغط «نسخ» فوق أي كود، والأفضل تكتبها بيدك عشان تحفظها.</p>
+<div class="md" dir="ltr"><p><strong>Topics:</strong> Link aggregation, PAgP desirable/auto, LACP active/passive, routed port-channel
+<strong>Tool:</strong> Cisco Packet Tracer (Part A: two 2960 · Part B: two 3560)</p>
+<h2>Topology</h2>
+<pre dir="ltr" class="code"><code>        Fa0/1 ═══ Fa0/1
+ [SW1]  Fa0/2 ═══ Fa0/2  [SW2]
+        Fa0/3 ═══ Fa0/3
+        Fa0/4 ═══ Fa0/4
+        (Port-channel 1)
+</code></pre>
+<h2>Part A – Layer 2 EtherChannel with PAgP (trunk)</h2>
+<p><strong>SW1</strong></p>
+<pre dir="ltr" class="code"><code>enable
+configure terminal
+hostname SW1
+interface range fa0/1-4
+ shutdown
+ switchport mode trunk
+ channel-group 1 mode desirable
+ no shutdown
+ exit
+interface port-channel 1
+ switchport mode trunk
+ exit
+end
+</code></pre>
+<p><strong>SW2</strong> – same commands with <code>hostname SW2</code> and <code>channel-group 1 mode auto</code>.</p>
+<h2>Part B – Layer 3 EtherChannel with LACP (3560 multilayer switches)</h2>
+<p><strong>SW1</strong></p>
+<pre dir="ltr" class="code"><code>enable
+configure terminal
+hostname SW1
+interface range fa0/1-4
+ shutdown
+ no switchport
+ channel-group 1 mode active
+ exit
+interface port-channel 1
+ no switchport
+ ip address 10.1.1.1 255.255.255.252
+ no shutdown
+ exit
+interface range fa0/1-4
+ no shutdown
+ exit
+end
+</code></pre>
+<p><strong>SW2</strong> – same with <code>hostname SW2</code>, <code>channel-group 1 mode passive</code>, IP <code>10.1.1.2 255.255.255.252</code>.</p>
+<h2>Verification</h2>
+<pre dir="ltr" class="code"><code>show etherchannel summary
+show etherchannel port-channel
+show interfaces port-channel 1
+show interfaces trunk          (Part A)
+ping 10.1.1.2                  (Part B, from SW1)
+</code></pre>
+<p>Look for <code>Po1(SU)</code> (Layer 2, in use) or <code>Po1(RU)</code> (Layer 3, in use) and member ports flagged <code>(P)</code>.</p>
+<h2>Test</h2>
+<p>Shut down one member link (<code>interface fa0/1</code> → <code>shutdown</code>) and keep pinging – traffic continues over the remaining links.</p>
+<h2>Notes</h2>
+<ul>
+<li>All members need identical speed, duplex, mode and VLAN settings, otherwise ports show <code>(s)</code> suspended.</li>
+<li><code>auto + auto</code> (PAgP) or <code>passive + passive</code> (LACP) will <strong>not</strong> form a channel.</li>
+</ul></div>
+<nav class="pager"><a href="#lab-04">→ لاب 04</a><a href="#lab-06">لاب 06 ←</a></nav></div></article>
+<article class="lab" id="lab-06" hidden style="--c:var(--access)">
+<div class="labtop band"><a class="back" href="#labs">← كل اللابات</a>
+<span class="lnum">لاب 06</span><h2>اكتشاف الشبكة بـCDP و LLDP</h2><p class="en" dir="ltr">Lab 06 – Network Discovery with CDP &amp; LLDP</p>
+<label class="done dbig"><input type="checkbox" data-done="lab-06"> طبّقت هذا اللاب</label></div>
+<div class="band labbody"><div class="why"><h3>الفكرة</h3><p>تعرف وش الأجهزة المتصلة فيك ووش منافذها وعناوينها من الـCLI بدون ما تشوف الرسم.</p>
+<h3>الأجهزة</h3><p>راوتر + 2 سويتش + كمبيوتر</p><h3>علامة النجاح</h3><p class="ok">تعرف اسم كل جار ومنفذه ونوعه وعنوانه من أوامر show بس.</p></div>
+<div class="how"><h3>خطوات التطبيق</h3><ol class="steps"><li>وصل R1 ← SW1 ← SW2 ← PC1.</li><li>الـCDP شغال افتراضياً. فعّل LLDP بأمر lldp run.</li><li>من SW1 شغّل show cdp neighbors detail وعبّ جدول الجيران.</li><li>على منفذ الكمبيوتر في SW2 اقفل الـCDP والـLLDP للأمان.</li></ol></div></div>
+<div class="band guide"><h3>الدليل الكامل والأوامر</h3><p class="hint">الأوامر بالإنجليزي كما تكتبها في الـCLI. اضغط «نسخ» فوق أي كود، والأفضل تكتبها بيدك عشان تحفظها.</p>
+<div class="md" dir="ltr"><p><strong>Topics:</strong> CDP (Cisco), LLDP (IEEE 802.1AB), documenting a topology from the CLI
+<strong>Tool:</strong> Cisco Packet Tracer</p>
+<h2>Objective</h2>
+<p>Discover and document an unknown topology using only show commands, then harden edge ports.</p>
+<h2>Topology</h2>
+<pre dir="ltr" class="code"><code> [ R1 ] G0/0 ── Gi0/1 [ SW1 ] Fa0/24 ── Fa0/24 [ SW2 ] Fa0/1 ── PC1
+</code></pre>
+<h2>Configuration</h2>
+<p>CDP is enabled by default. Enable LLDP on all three devices:</p>
+<pre dir="ltr" class="code"><code>configure terminal
+lldp run
+end
+</code></pre>
+<p>Security hardening – disable discovery on ports facing end users (SW2):</p>
+<pre dir="ltr" class="code"><code>configure terminal
+interface fa0/1
+ no cdp enable
+ no lldp transmit
+ no lldp receive
+ exit
+end
+</code></pre>
+<p>Optional timer tuning:</p>
+<pre dir="ltr" class="code"><code>cdp timer 30
+cdp holdtime 120
+</code></pre>
+<h2>Verification</h2>
+<pre dir="ltr" class="code"><code>show cdp
+show cdp neighbors
+show cdp neighbors detail
+show cdp entry *
+show cdp interface
+show lldp neighbors
+show lldp neighbors detail
+</code></pre>
+<h2>Task</h2>
+<p>From SW1 only, fill this table using <code>show cdp neighbors detail</code>:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Local Interface</th>
+<th>Neighbor</th>
+<th>Neighbor Interface</th>
+<th>Platform</th>
+<th>Neighbor IP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div></div>
+<nav class="pager"><a href="#lab-05">→ لاب 05</a><a href="#lab-07">لاب 07 ←</a></nav></div></article>
+<article class="lab" id="lab-07" hidden style="--c:var(--access)">
+<div class="labtop band"><a class="back" href="#labs">← كل اللابات</a>
+<span class="lnum">لاب 07</span><h2>الـSpanning Tree</h2><p class="en" dir="ltr">Lab 07 – Spanning Tree Protocol (STP / Rapid PVST+)</p>
+<label class="done dbig"><input type="checkbox" data-done="lab-07"> طبّقت هذا اللاب</label></div>
+<div class="band labbody"><div class="why"><h3>الفكرة</h3><p>ثلاث سويتشات مربوطة على شكل مثلث تعمل Loop. تشوف كيف الـSTP يقفل منفذ عشان يمنع الـLoop، وتتحكم بمين يصير الـRoot.</p>
+<h3>الأجهزة</h3><p>3 سويتشات 2960 + 2 كمبيوتر</p><h3>علامة النجاح</h3><p class="ok">SW1 يقول This bridge is the root، وفيه منفذ واحد Blocking بين SW2 و SW3. ولو وصلت سويتش على منفذ الكمبيوتر يصير err-disabled.</p></div>
+<div class="how"><h3>خطوات التطبيق</h3><ol class="steps"><li>وصل السويتشات الثلاثة على شكل مثلث، وكل كمبيوتر على SW2 و SW3.</li><li>قبل أي إعداد: show spanning-tree على كل سويتش وسجّل مين الـRoot.</li><li>خل SW1 الـRoot بـ priority 4096، و SW2 الاحتياطي بـ 8192.</li><li>فعّل spanning-tree mode rapid-pvst على الكل.</li><li>على منافذ الكمبيوترات: PortFast و BPDU Guard.</li></ol></div></div>
+<div class="band guide"><h3>الدليل الكامل والأوامر</h3><p class="hint">الأوامر بالإنجليزي كما تكتبها في الـCLI. اضغط «نسخ» فوق أي كود، والأفضل تكتبها بيدك عشان تحفظها.</p>
+<div class="md" dir="ltr"><p><strong>Topics:</strong> Root bridge election, root/designated/blocked ports, Rapid PVST+, PortFast, BPDU Guard
+<strong>Tool:</strong> Cisco Packet Tracer (three 2960 switches)</p>
+<h2>Topology (triangle = loop)</h2>
+<pre dir="ltr" class="code"><code>            [ SW1 ]
+       Fa0/1 /    \ Fa0/2
+      Fa0/1 /      \ Fa0/1
+       [ SW2 ]──────[ SW3 ]
+          Fa0/2  Fa0/2
+          Fa0/3      Fa0/3
+           |           |
+          PC1         PC2
+</code></pre>
+<p>All ports in VLAN 1. PC1 192.168.1.1/24, PC2 192.168.1.2/24.</p>
+<h2>Step 1 – Observe the default election</h2>
+<p>Before configuring, run on every switch:</p>
+<pre dir="ltr" class="code"><code>show spanning-tree
+</code></pre>
+<p>Record which switch became root (lowest MAC wins because priorities are all 32768) and which port is blocking.</p>
+<h2>Step 2 – Force SW1 to be root, SW2 secondary</h2>
+<p><strong>SW1</strong></p>
+<pre dir="ltr" class="code"><code>configure terminal
+spanning-tree vlan 1 priority 4096
+</code></pre>
+<p>(equivalent: <code>spanning-tree vlan 1 root primary</code>)</p>
+<p><strong>SW2</strong></p>
+<pre dir="ltr" class="code"><code>configure terminal
+spanning-tree vlan 1 priority 8192
+</code></pre>
+<h2>Step 3 – Enable Rapid PVST+ (all switches)</h2>
+<pre dir="ltr" class="code"><code>spanning-tree mode rapid-pvst
+</code></pre>
+<h2>Step 4 – PortFast + BPDU Guard on access ports (SW2 &amp; SW3)</h2>
+<pre dir="ltr" class="code"><code>interface fa0/3
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ exit
+</code></pre>
+<h2>Verification</h2>
+<pre dir="ltr" class="code"><code>show spanning-tree
+show spanning-tree vlan 1
+show spanning-tree summary
+show spanning-tree interface fa0/3 detail
+</code></pre>
+<p>Expected:
+- SW1 says <strong>"This bridge is the root"</strong>, all its ports are Designated/Forwarding.
+- The SW2–SW3 link has one port in <strong>Altn/BLK</strong> (on SW3, the higher bridge ID).</p>
+<h2>Tests</h2>
+<ol>
+<li>Continuous ping PC1 → PC2 (<code>ping -t</code>), shut SW1 Fa0/2 → note how fast traffic recovers with Rapid PVST+ vs classic STP (~30–50 s).</li>
+<li>Plug a new switch into SW3 Fa0/3 → port goes <strong>err-disabled</strong> (BPDU Guard). Recover with <code>shutdown</code> / <code>no shutdown</code>.</li>
+</ol></div>
+<nav class="pager"><a href="#lab-06">→ لاب 06</a><a href="#lab-08">لاب 08 ←</a></nav></div></article>
+<article class="lab" id="lab-08" hidden style="--c:var(--connect)">
+<div class="labtop band"><a class="back" href="#labs">← كل اللابات</a>
+<span class="lnum">لاب 08</span><h2>أساسيات الراوتر واسترجاع كلمة المرور</h2><p class="en" dir="ltr">Lab 08 – Basic Router Configuration &amp; Password Recovery</p>
+<label class="done dbig"><input type="checkbox" data-done="lab-08"> طبّقت هذا اللاب</label></div>
+<div class="band labbody"><div class="why"><h3>الفكرة</h3><p>تجهز راوتر يربط شبكتين، وبعدين تتدرب على أهم موقف: نسيت كلمة المرور وتبي ترجع تدخل بدون ما تخسر الإعدادات.</p>
+<h3>الأجهزة</h3><p>راوتر 2911 + 2 كمبيوتر</p><h3>علامة النجاح</h3><p class="ok">تدخل بكلمة المرور الجديدة، وshow version يعرض 0x2102 في آخره.</p></div>
+<div class="how"><h3>خطوات التطبيق</h3><ol class="steps"><li>أعطِ G0/0 العنوان 192.168.1.1 و G0/1 العنوان 192.168.2.1، ولا تنسى no shutdown.</li><li>حط كلمات المرور واحفظ.</li><li>طفّ الراوتر وشغله، واضغط Ctrl+C وقت الإقلاع عشان تدخل ROMMON.</li><li>اكتب confreg 0x2142 ثم reset.</li><li>copy startup-config running-config، غيّر كلمة المرور، ثم config-register 0x2102 واحفظ.</li></ol></div></div>
+<div class="band guide"><h3>الدليل الكامل والأوامر</h3><p class="hint">الأوامر بالإنجليزي كما تكتبها في الـCLI. اضغط «نسخ» فوق أي كود، والأفضل تكتبها بيدك عشان تحفظها.</p>
+<div class="md" dir="ltr"><p><strong>Topics:</strong> Router CLI, interface IPs, securing access, configuration register, ROMMON
+<strong>Tool:</strong> Cisco Packet Tracer (2911 router)</p>
+<h2>Topology</h2>
+<pre dir="ltr" class="code"><code> PC1 ── G0/0 [ R1 ] G0/1 ── PC2
+</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Device</th>
+<th>Interface</th>
+<th>IP</th>
+<th>Gateway</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>G0/0</td>
+<td>192.168.1.1/24</td>
+<td>—</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>G0/1</td>
+<td>192.168.2.1/24</td>
+<td>—</td>
+</tr>
+<tr>
+<td>PC1</td>
+<td>NIC</td>
+<td>192.168.1.10/24</td>
+<td>192.168.1.1</td>
+</tr>
+<tr>
+<td>PC2</td>
+<td>NIC</td>
+<td>192.168.2.10/24</td>
+<td>192.168.2.1</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Part A – Basic configuration</h2>
+<pre dir="ltr" class="code"><code>enable
+configure terminal
+hostname R1
+no ip domain-lookup
+enable secret class123
+banner motd # Authorized access only! #
+line console 0
+ password cisco123
+ login
+ logging synchronous
+ exit
+line vty 0 4
+ password cisco123
+ login
+ exit
+service password-encryption
+
+interface g0/0
+ description LAN-1
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+ exit
+interface g0/1
+ description LAN-2
+ ip address 192.168.2.1 255.255.255.0
+ no shutdown
+ exit
+end
+copy running-config startup-config
+</code></pre>
+<p>Verify: <code>show ip interface brief</code>, <code>show ip route</code> (two <strong>C</strong> connected routes), <code>show interfaces g0/0</code>, <code>show history</code>. Ping PC1 → PC2 ✅.</p>
+<h2>Part B – Password recovery (pretend you forgot <code>class123</code>)</h2>
+<ol>
+<li>Power-cycle R1 (Physical tab → power switch off/on).</li>
+<li>While it boots, press <strong>Ctrl+Break</strong> (Ctrl+C in Packet Tracer) to enter ROMMON.</li>
+<li>Bypass the startup-config:
+   <code>rommon 1 &gt; confreg 0x2142
+   rommon 2 &gt; reset</code></li>
+<li>Answer <strong>no</strong> to the initial configuration dialog.</li>
+<li>Load the old config and replace the passwords:
+   <code>enable
+   copy startup-config running-config
+   configure terminal
+   enable secret NewPass@1
+   line console 0
+    password NewCon@1
+    login
+    exit
+   config-register 0x2102
+   end
+   copy running-config startup-config
+   reload</code></li>
+<li>Verify: <code>show version</code> → last line shows <code>Configuration register is 0x2102</code>. Log in with the new passwords.</li>
+</ol>
+<blockquote>
+<p>⚠️ Always run <code>copy startup-config running-config</code> (not the other way round) at step 5, otherwise you wipe the saved configuration.</p>
+</blockquote></div>
+<nav class="pager"><a href="#lab-07">→ لاب 07</a><a href="#lab-09">لاب 09 ←</a></nav></div></article>
+<article class="lab" id="lab-09" hidden style="--c:var(--connect)">
+<div class="labtop band"><a class="back" href="#labs">← كل اللابات</a>
+<span class="lnum">لاب 09</span><h2>الـStatic Routing (الرياض – المدينة – القصيم)</h2><p class="en" dir="ltr">Lab 09 – IPv4 Static &amp; Default Routing (Riyadh – Medina – Qassim)</p>
+<label class="done dbig"><input type="checkbox" data-done="lab-09"> طبّقت هذا اللاب</label></div>
+<div class="band labbody"><div class="why"><h3>الفكرة</h3><p>ثلاث راوترات ولكل واحد شبكته. تعلّم كل راوتر طريق الشبكات الثانية بيدك، وتستخدم Default Route للراوتر اللي له طريق واحد بس.</p>
+<h3>الأجهزة</h3><p>3 راوترات 2911 + 3 كمبيوترات</p><h3>علامة النجاح</h3><p class="ok">كل الكمبيوترات توصل لبعض، والـshow ip route فيه مسارات S و S*.</p></div>
+<div class="how"><h3>خطوات التطبيق</h3><ol class="steps"><li>وصل المدينة بالرياض (50.1.1.0/30) والرياض بالقصيم (50.2.2.0/30).</li><li>أعطِ كل منفذ عنوانه حسب الجدول وكل كمبيوتر الـGateway حقه.</li><li>على الرياض: ip route لشبكة المدينة وشبكة القصيم.</li><li>على المدينة: ip route للشبكات الثانية عن طريق 50.1.1.1.</li><li>على القصيم: ip route 0.0.0.0 0.0.0.0 50.2.2.1.</li><li>سوّ ping من كل كمبيوتر للاثنين الباقين، واستخدم tracert.</li></ol></div></div>
+<div class="band guide"><h3>الدليل الكامل والأوامر</h3><p class="hint">الأوامر بالإنجليزي كما تكتبها في الـCLI. اضغط «نسخ» فوق أي كود، والأفضل تكتبها بيدك عشان تحفظها.</p>
+<div class="md" dir="ltr"><p><strong>Topics:</strong> Static routes (next-hop &amp; exit-interface), /30 point-to-point links, default route, routing table
+<strong>Tool:</strong> Cisco Packet Tracer (three 2911 routers)</p>
+<h2>Topology</h2>
+<pre dir="ltr" class="code"><code> LAN-M 172.17.20.0/24                          LAN-Q 172.17.40.0/24
+     PC-M                                           PC-Q
+      |G0/0                                          |G0/0
+  [ MEDINA ] G0/1 ── 50.1.1.0/30 ── G0/2 [ RIYADH ] G0/1 ── 50.2.2.0/30 ── G0/1 [ QASSIM ]
+                                           |G0/0
+                                          PC-R
+                                   LAN-R 192.168.0.0/24
+</code></pre>
+<h2>Addressing</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Device</th>
+<th>Interface</th>
+<th>IP Address</th>
+<th>Mask</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RIYADH</td>
+<td>G0/0</td>
+<td>192.168.0.1</td>
+<td>255.255.255.0</td>
+</tr>
+<tr>
+<td>RIYADH</td>
+<td>G0/1</td>
+<td>50.2.2.1</td>
+<td>255.255.255.252</td>
+</tr>
+<tr>
+<td>RIYADH</td>
+<td>G0/2</td>
+<td>50.1.1.1</td>
+<td>255.255.255.252</td>
+</tr>
+<tr>
+<td>MEDINA</td>
+<td>G0/0</td>
+<td>172.17.20.1</td>
+<td>255.255.255.0</td>
+</tr>
+<tr>
+<td>MEDINA</td>
+<td>G0/1</td>
+<td>50.1.1.2</td>
+<td>255.255.255.252</td>
+</tr>
+<tr>
+<td>QASSIM</td>
+<td>G0/0</td>
+<td>172.17.40.1</td>
+<td>255.255.255.0</td>
+</tr>
+<tr>
+<td>QASSIM</td>
+<td>G0/1</td>
+<td>50.2.2.2</td>
+<td>255.255.255.252</td>
+</tr>
+<tr>
+<td>PC-R</td>
+<td>NIC</td>
+<td>192.168.0.2</td>
+<td>GW 192.168.0.1</td>
+</tr>
+<tr>
+<td>PC-M</td>
+<td>NIC</td>
+<td>172.17.20.2</td>
+<td>GW 172.17.20.1</td>
+</tr>
+<tr>
+<td>PC-Q</td>
+<td>NIC</td>
+<td>172.17.40.2</td>
+<td>GW 172.17.40.1</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>In Packet Tracer the 2911 has G0/0–G0/2, so RIYADH can use three Gigabit ports.</p>
+</blockquote>
+<h2>RIYADH</h2>
+<pre dir="ltr" class="code"><code>enable
+configure terminal
+hostname RIYADH
+interface g0/0
+ ip address 192.168.0.1 255.255.255.0
+ no shutdown
+interface g0/1
+ ip address 50.2.2.1 255.255.255.252
+ no shutdown
+interface g0/2
+ ip address 50.1.1.1 255.255.255.252
+ no shutdown
+ exit
+ip route 172.17.20.0 255.255.255.0 50.1.1.2
+ip route 172.17.40.0 255.255.255.0 50.2.2.2
+end
+</code></pre>
+<h2>MEDINA</h2>
+<pre dir="ltr" class="code"><code>enable
+configure terminal
+hostname MEDINA
+interface g0/0
+ ip address 172.17.20.1 255.255.255.0
+ no shutdown
+interface g0/1
+ ip address 50.1.1.2 255.255.255.252
+ no shutdown
+ exit
+ip route 192.168.0.0 255.255.255.0 50.1.1.1
+ip route 172.17.40.0 255.255.255.0 50.1.1.1
+ip route 50.2.2.0 255.255.255.252 50.1.1.1
+end
+</code></pre>
+<h2>QASSIM – using a default route instead</h2>
+<p>QASSIM is a stub (only one way out), so a single default route is enough:</p>
+<pre dir="ltr" class="code"><code>enable
+configure terminal
+hostname QASSIM
+interface g0/0
+ ip address 172.17.40.1 255.255.255.0
+ no shutdown
+interface g0/1
+ ip address 50.2.2.2 255.255.255.252
+ no shutdown
+ exit
+ip route 0.0.0.0 0.0.0.0 50.2.2.1
+end
+</code></pre>
+<blockquote>
+<p>Bonus: replace MEDINA's three static routes with <code>ip route 0.0.0.0 0.0.0.0 50.1.1.1</code> too.</p>
+</blockquote>
+<h2>Verification</h2>
+<pre dir="ltr" class="code"><code>show ip route
+show ip route static
+show ip interface brief
+traceroute 172.17.40.2     (from MEDINA)
+</code></pre>
+<p>Pings from each PC to the other two PCs must all succeed:
+- PC-R → 172.17.20.2 and 172.17.40.2
+- PC-M → 192.168.0.2 and 172.17.40.2
+- PC-Q → 192.168.0.2 and 172.17.20.2</p>
+<h2>Troubleshooting tip</h2>
+<p>If a ping fails, check both directions – the return route must exist on the far router too.</p></div>
+<nav class="pager"><a href="#lab-08">→ لاب 08</a><a href="#lab-10">لاب 10 ←</a></nav></div></article>
+<article class="lab" id="lab-10" hidden style="--c:var(--connect)">
+<div class="labtop band"><a class="back" href="#labs">← كل اللابات</a>
+<span class="lnum">لاب 10</span><h2>الـIPv6 والـStatic Routing</h2><p class="en" dir="ltr">Lab 10 – IPv6 Addressing &amp; Static Routing</p>
+<label class="done dbig"><input type="checkbox" data-done="lab-10"> طبّقت هذا اللاب</label></div>
+<div class="band labbody"><div class="why"><h3>الفكرة</h3><p>نفس شبكة اللاب 09 لكن بعناوين IPv6: تتعلم شكل العنوان والـLink-Local والـSLAAC.</p>
+<h3>الأجهزة</h3><p>3 راوترات 2911 + 3 كمبيوترات</p><h3>علامة النجاح</h3><p class="ok">الكمبيوترات تاخذ عناوين تلقائياً وتوصل لبعض، وshow ipv6 route فيه المسارات.</p></div>
+<div class="how"><h3>خطوات التطبيق</h3><ol class="steps"><li>على كل راوتر: ipv6 unicast-routing (بدونه ما يوجّه).</li><li>أعطِ المنافذ عناوين 2001:DB8:... حسب الجدول، والـLink-Local FE80::1 على منفذ الـLAN.</li><li>على الرياض: ipv6 route لشبكتي المدينة والقصيم.</li><li>على المدينة والقصيم: ipv6 route ::/0 باتجاه الرياض.</li><li>خلّ الكمبيوترات على Auto Config وجرب الـping.</li></ol></div></div>
+<div class="band guide"><h3>الدليل الكامل والأوامر</h3><p class="hint">الأوامر بالإنجليزي كما تكتبها في الـCLI. اضغط «نسخ» فوق أي كود، والأفضل تكتبها بيدك عشان تحفظها.</p>
+<div class="md" dir="ltr"><p><strong>Topics:</strong> Global unicast, link-local, EUI-64, <code>ipv6 unicast-routing</code>, IPv6 static &amp; default routes
+<strong>Tool:</strong> Cisco Packet Tracer (three 2911 routers – same layout as Lab 09)</p>
+<h2>Topology</h2>
+<pre dir="ltr" class="code"><code> LAN-M 2001:DB8:A2::/64                          LAN-Q 2001:DB8:A3::/64
+  [ MEDINA ] G0/1 ── 2001:DB8:B1::/64 ── G0/2 [ RIYADH ] G0/1 ── 2001:DB8:B2::/64 ── G0/1 [ QASSIM ]
+                                           |G0/0
+                                    LAN-R 2001:DB8:A1::/64
+</code></pre>
+<blockquote>
+<p><code>2001:DB8::/32</code> is the documentation prefix – safe for labs.</p>
+</blockquote>
+<h2>Addressing</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Device</th>
+<th>Interface</th>
+<th>IPv6 Address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RIYADH</td>
+<td>G0/0</td>
+<td>2001:DB8:A1::1/64</td>
+</tr>
+<tr>
+<td>RIYADH</td>
+<td>G0/2</td>
+<td>2001:DB8:B1::1/64</td>
+</tr>
+<tr>
+<td>RIYADH</td>
+<td>G0/1</td>
+<td>2001:DB8:B2::1/64</td>
+</tr>
+<tr>
+<td>MEDINA</td>
+<td>G0/0</td>
+<td>2001:DB8:A2::1/64</td>
+</tr>
+<tr>
+<td>MEDINA</td>
+<td>G0/1</td>
+<td>2001:DB8:B1::2/64</td>
+</tr>
+<tr>
+<td>QASSIM</td>
+<td>G0/0</td>
+<td>2001:DB8:A3::1/64</td>
+</tr>
+<tr>
+<td>QASSIM</td>
+<td>G0/1</td>
+<td>2001:DB8:B2::2/64</td>
+</tr>
+<tr>
+<td>PCs</td>
+<td>NIC</td>
+<td>Auto config (SLAAC) or ::10 in their LAN, GW = FE80::1</td>
+</tr>
+</tbody>
+</table></div>
+<h2>RIYADH</h2>
+<pre dir="ltr" class="code"><code>enable
+configure terminal
+hostname RIYADH
+ipv6 unicast-routing
+interface g0/0
+ ipv6 address 2001:DB8:A1::1/64
+ ipv6 address FE80::1 link-local
+ no shutdown
+interface g0/2
+ ipv6 address 2001:DB8:B1::1/64
+ no shutdown
+interface g0/1
+ ipv6 address 2001:DB8:B2::1/64
+ no shutdown
+ exit
+ipv6 route 2001:DB8:A2::/64 2001:DB8:B1::2
+ipv6 route 2001:DB8:A3::/64 2001:DB8:B2::2
+end
+</code></pre>
+<h2>MEDINA</h2>
+<pre dir="ltr" class="code"><code>enable
+configure terminal
+hostname MEDINA
+ipv6 unicast-routing
+interface g0/0
+ ipv6 address 2001:DB8:A2::1/64
+ ipv6 address FE80::1 link-local
+ no shutdown
+interface g0/1
+ ipv6 address 2001:DB8:B1::2/64
+ no shutdown
+ exit
+ipv6 route ::/0 2001:DB8:B1::1
+end
+</code></pre>
+<h2>QASSIM</h2>
+<pre dir="ltr" class="code"><code>enable
+configure terminal
+hostname QASSIM
+ipv6 unicast-routing
+interface g0/0
+ ipv6 address 2001:DB8:A3::1/64
+ ipv6 address FE80::1 link-local
+ no shutdown
+interface g0/1
+ ipv6 address 2001:DB8:B2::2/64
+ no shutdown
+ exit
+ipv6 route ::/0 2001:DB8:B2::1
+end
+</code></pre>
+<h2>Bonus – EUI-64</h2>
+<p>On MEDINA G0/0 add <code>ipv6 address 2001:DB8:A2::/64 eui-64</code> and compare the generated interface ID with the interface MAC (<code>show interfaces g0/0</code>).</p>
+<h2>Verification</h2>
+<pre dir="ltr" class="code"><code>show ipv6 interface brief
+show ipv6 route
+show ipv6 neighbors
+ping 2001:DB8:A3::1
+</code></pre>
+<ul>
+<li>PCs set to <strong>Auto Config</strong> should receive a 2001:DB8:A?::/64 address via SLAAC.</li>
+<li>All PCs ping each other ✅</li>
+</ul></div>
+<nav class="pager"><a href="#lab-09">→ لاب 09</a><a href="#lab-11">لاب 11 ←</a></nav></div></article>
+<article class="lab" id="lab-11" hidden style="--c:var(--connect)">
+<div class="labtop band"><a class="back" href="#labs">← كل اللابات</a>
+<span class="lnum">لاب 11</span><h2>الـOSPF (منطقة واحدة)</h2><p class="en" dir="ltr">Lab 11 – Single-Area OSPFv2</p>
+<label class="done dbig"><input type="checkbox" data-done="lab-11"> طبّقت هذا اللاب</label></div>
+<div class="band labbody"><div class="why"><h3>الفكرة</h3><p>بدل ما تكتب المسارات بيدك، الراوترات تتكلم مع بعض وتتبادل الشبكات تلقائياً.</p>
+<h3>الأجهزة</h3><p>نفس شبكة اللاب 09 (احذف الـStatic routes أول)</p><h3>علامة النجاح</h3><p class="ok">الجيران بحالة FULL، والمسارات في الجدول بحرف O، وكل الكمبيوترات توصل لبعض.</p></div>
+<div class="how"><h3>خطوات التطبيق</h3><ol class="steps"><li>احذف أوامر ip route من اللاب 09.</li><li>على كل راوتر: router ospf 100 و router-id مختلف (1.1.1.1 / 2.2.2.2 / 3.3.3.3).</li><li>أعلن شبكاته بـ network مع الـWildcard و area 0.</li><li>اجعل منفذ الـLAN passive-interface.</li><li>شغل show ip ospf neighbor و show ip route ospf.</li></ol></div></div>
+<div class="band guide"><h3>الدليل الكامل والأوامر</h3><p class="hint">الأوامر بالإنجليزي كما تكتبها في الـCLI. اضغط «نسخ» فوق أي كود، والأفضل تكتبها بيدك عشان تحفظها.</p>
+<div class="md" dir="ltr"><p><strong>Topics:</strong> OSPF process, router-ID, wildcard masks, area 0, neighbor states, passive interfaces, DR/BDR
+<strong>Tool:</strong> Cisco Packet Tracer (same topology &amp; IPs as Lab 09 – remove the static routes first)</p>
+<h2>Topology</h2>
+<pre dir="ltr" class="code"><code>  [ MEDINA ] ── 50.1.1.0/30 ── [ RIYADH ] ── 50.2.2.0/30 ── [ QASSIM ]
+  172.17.20.0/24            192.168.0.0/24              172.17.40.0/24
+</code></pre>
+<p>Interface IPs: see <a href="#lab-09">Lab 09</a>.</p>
+<h2>Clean up from Lab 09</h2>
+<pre dir="ltr" class="code"><code>no ip route 172.17.20.0 255.255.255.0 50.1.1.2      (RIYADH)
+no ip route 172.17.40.0 255.255.255.0 50.2.2.2      (RIYADH)
+no ip route 0.0.0.0 0.0.0.0 ...                      (MEDINA / QASSIM)
+</code></pre>
+<h2>RIYADH</h2>
+<pre dir="ltr" class="code"><code>router ospf 100
+ router-id 1.1.1.1
+ network 192.168.0.0 0.0.0.255 area 0
+ network 50.1.1.0 0.0.0.3 area 0
+ network 50.2.2.0 0.0.0.3 area 0
+ passive-interface g0/0
+ exit
+</code></pre>
+<h2>MEDINA</h2>
+<pre dir="ltr" class="code"><code>router ospf 100
+ router-id 2.2.2.2
+ network 172.17.20.0 0.0.0.255 area 0
+ network 50.1.1.0 0.0.0.3 area 0
+ passive-interface g0/0
+ exit
+</code></pre>
+<h2>QASSIM</h2>
+<pre dir="ltr" class="code"><code>router ospf 100
+ router-id 3.3.3.3
+ network 172.17.40.0 0.0.0.255 area 0
+ network 50.2.2.0 0.0.0.3 area 0
+ passive-interface g0/0
+ exit
+</code></pre>
+<blockquote>
+<p>Wildcard = 255.255.255.255 − subnet mask. /24 → 0.0.0.255, /30 → 0.0.0.3.
+<code>passive-interface</code> stops sending Hellos toward the PCs (security + less noise) but still advertises the LAN.
+The OSPF process ID is locally significant – neighbors can use different IDs, but the <strong>area</strong> must match.</p>
+</blockquote>
+<h2>Verification</h2>
+<pre dir="ltr" class="code"><code>show ip ospf neighbor            → state FULL
+show ip route ospf               → routes marked &quot;O&quot;
+show ip ospf database
+show ip ospf interface brief
+show ip protocols
+</code></pre>
+<p>All PCs ping each other ✅</p>
+<h2>Extra experiments</h2>
+<ol>
+<li><strong>Hello/Dead mismatch:</strong> on MEDINA G0/1 set <code>ip ospf hello-interval 5</code> → neighbor drops after 40 s. Fix it and watch it return.</li>
+<li><strong>Cost:</strong> <code>ip ospf cost 50</code> on an interface, then check the metric in <code>show ip route</code>.</li>
+<li><strong>DR/BDR:</strong> put three routers on one switch (broadcast network), set <code>ip ospf priority 255</code> on one and check <code>show ip ospf neighbor</code>.</li>
+<li><strong>Default route propagation:</strong> on RIYADH add <code>ip route 0.0.0.0 0.0.0.0 null0</code> and <code>default-information originate</code> under OSPF → MEDINA/QASSIM learn <code>O*E2</code>.</li>
+</ol></div>
+<nav class="pager"><a href="#lab-10">→ لاب 10</a><a href="#lab-12">لاب 12 ←</a></nav></div></article>
+<article class="lab" id="lab-12" hidden style="--c:var(--connect)">
+<div class="labtop band"><a class="back" href="#labs">← كل اللابات</a>
+<span class="lnum">لاب 12</span><h2>الـFloating Static Route</h2><p class="en" dir="ltr">Lab 12 – Floating Static Route (Backup Path)</p>
+<label class="done dbig"><input type="checkbox" data-done="lab-12"> طبّقت هذا اللاب</label></div>
+<div class="band labbody"><div class="why"><h3>الفكرة</h3><p>مسار احتياطي مخفي (AD = 200) ما يشتغل إلا إذا طاح المسار الأساسي اللي جاي من OSPF.</p>
+<h3>الأجهزة</h3><p>3 راوترات 2911 + 2 كمبيوتر</p><h3>علامة النجاح</h3><p class="ok">قبل القفل المسار O، وبعد القفل يصير S [200/0] عن طريق R3 والـping يكمل.</p></div>
+<div class="how"><h3>خطوات التطبيق</h3><ol class="steps"><li>وصل R1 و R2 مباشرة، ووصل الاثنين بـR3.</li><li>شغّل OSPF بين R1 و R2 بس.</li><li>على R1 و R2 أضف Static route عن طريق R3 مع AD 200.</li><li>على R3 أضف Static routes عادية للشبكتين.</li><li>شوف show ip route، وبعدين اقفل الرابط بين R1 و R2 وشوفه مرة ثانية.</li></ol></div></div>
+<div class="band guide"><h3>الدليل الكامل والأوامر</h3><p class="hint">الأوامر بالإنجليزي كما تكتبها في الـCLI. اضغط «نسخ» فوق أي كود، والأفضل تكتبها بيدك عشان تحفظها.</p>
+<div class="md" dir="ltr"><p><strong>Topics:</strong> Administrative distance, OSPF primary path, static backup with AD 200, failover
+<strong>Tool:</strong> Cisco Packet Tracer (three 2911 routers)</p>
+<h2>Topology</h2>
+<pre dir="ltr" class="code"><code>   LAN1 10.1.1.0/24                      LAN2 10.2.2.0/24
+        |G0/0                                 |G0/0
+     [ R1 ] G0/1 ──── 192.168.12.0/24 ──── G0/1 [ R2 ]
+      G0/2 \           (primary: OSPF)         / G0/2
+            \                                 /
+   192.168.13.0/24                    192.168.23.0/24
+              \                             /
+            G0/1 [ R3 ] G0/2 ──────────────'
+                 (backup path: static only)
+</code></pre>
+<h2>Addressing</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Device</th>
+<th>Interface</th>
+<th>IP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>G0/0</td>
+<td>10.1.1.1/24</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>G0/1</td>
+<td>192.168.12.1/24</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>G0/2</td>
+<td>192.168.13.1/24</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>G0/0</td>
+<td>10.2.2.1/24</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>G0/1</td>
+<td>192.168.12.2/24</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>G0/2</td>
+<td>192.168.23.2/24</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>G0/1</td>
+<td>192.168.13.3/24</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>G0/2</td>
+<td>192.168.23.3/24</td>
+</tr>
+<tr>
+<td>PC1</td>
+<td>NIC</td>
+<td>10.1.1.10/24 GW 10.1.1.1</td>
+</tr>
+<tr>
+<td>PC2</td>
+<td>NIC</td>
+<td>10.2.2.10/24 GW 10.2.2.1</td>
+</tr>
+</tbody>
+</table></div>
+<h2>R1</h2>
+<pre dir="ltr" class="code"><code>hostname R1
+interface g0/0
+ ip address 10.1.1.1 255.255.255.0
+ no shutdown
+interface g0/1
+ ip address 192.168.12.1 255.255.255.0
+ no shutdown
+interface g0/2
+ ip address 192.168.13.1 255.255.255.0
+ no shutdown
+ exit
+router ospf 1
+ router-id 1.1.1.1
+ network 10.1.1.0 0.0.0.255 area 0
+ network 192.168.12.0 0.0.0.255 area 0
+ exit
+! backup – AD 200 is worse than OSPF (110)
+ip route 10.2.2.0 255.255.255.0 192.168.13.3 200
+</code></pre>
+<h2>R2</h2>
+<pre dir="ltr" class="code"><code>hostname R2
+interface g0/0
+ ip address 10.2.2.1 255.255.255.0
+ no shutdown
+interface g0/1
+ ip address 192.168.12.2 255.255.255.0
+ no shutdown
+interface g0/2
+ ip address 192.168.23.2 255.255.255.0
+ no shutdown
+ exit
+router ospf 1
+ router-id 2.2.2.2
+ network 10.2.2.0 0.0.0.255 area 0
+ network 192.168.12.0 0.0.0.255 area 0
+ exit
+ip route 10.1.1.0 255.255.255.0 192.168.23.3 200
+</code></pre>
+<h2>R3 (transit router, static only)</h2>
+<pre dir="ltr" class="code"><code>hostname R3
+interface g0/1
+ ip address 192.168.13.3 255.255.255.0
+ no shutdown
+interface g0/2
+ ip address 192.168.23.3 255.255.255.0
+ no shutdown
+ exit
+ip route 10.1.1.0 255.255.255.0 192.168.13.1
+ip route 10.2.2.0 255.255.255.0 192.168.23.2
+</code></pre>
+<h2>Test</h2>
+<ol>
+<li><code>show ip route 10.2.2.0</code> on R1 → learned via <strong>O</strong> [110/2] through 192.168.12.2. The static route is <strong>not</strong> in the table.</li>
+<li><code>tracert 10.2.2.10</code> from PC1 → path R1 → R2.</li>
+<li>Shut the primary link: on R1 <code>interface g0/1</code> → <code>shutdown</code>.</li>
+<li><code>show ip route</code> on R1 → now <strong>S 10.2.2.0 [200/0] via 192.168.13.3</strong>.</li>
+<li><code>tracert</code> again → path R1 → R3 → R2. Ping still works ✅</li>
+<li><code>no shutdown</code> → OSPF returns and the static route "floats" away again.</li>
+</ol></div>
+<nav class="pager"><a href="#lab-11">→ لاب 11</a><a href="#lab-13">لاب 13 ←</a></nav></div></article>
+<article class="lab" id="lab-13" hidden style="--c:var(--connect)">
+<div class="labtop band"><a class="back" href="#labs">← كل اللابات</a>
+<span class="lnum">لاب 13</span><h2>الـHSRP و VRRP و GLBP</h2><p class="en" dir="ltr">Lab 13 – First Hop Redundancy (HSRP, VRRP, GLBP)</p>
+<label class="done dbig"><input type="checkbox" data-done="lab-13"> طبّقت هذا اللاب</label></div>
+<div class="band labbody"><div class="why"><h3>الفكرة</h3><p>راوترين يشتركون في Gateway وهمي واحد (192.168.1.254). إذا طاح الأساسي يستلم الثاني بدون ما يحس المستخدم.</p>
+<h3>الأجهزة</h3><p>2 راوتر + سويتش + 2 كمبيوتر (VRRP و GLBP غالباً تحتاج GNS3)</p><h3>علامة النجاح</h3><p class="ok">show standby brief يعرض R1 Active و R2 Standby، والـping ما يضيع إلا كم رد وقت التحويل.</p></div>
+<div class="how"><h3>خطوات التطبيق</h3><ol class="steps"><li>أعطِ R1 العنوان .1 و R2 العنوان .2، والكمبيوترات Gateway = .254.</li><li>على الاثنين: standby 1 ip 192.168.1.254.</li><li>R1 بـ priority 150 و R2 بـ 130، ومعهم preempt.</li><li>شغّل ping -t 192.168.1.254 من كمبيوتر، واقفل منفذ R1.</li><li>رجّع المنفذ وشوف R1 يرجع Active.</li></ol></div></div>
+<div class="band guide"><h3>الدليل الكامل والأوامر</h3><p class="hint">الأوامر بالإنجليزي كما تكتبها في الـCLI. اضغط «نسخ» فوق أي كود، والأفضل تكتبها بيدك عشان تحفظها.</p>
+<div class="md" dir="ltr"><p><strong>Topics:</strong> Virtual gateway IP, priority, preemption, active/standby, failover
+<strong>Tool:</strong> Cisco Packet Tracer for HSRP. VRRP and GLBP may not be available in Packet Tracer – use GNS3, EVE-NG or Cisco CML for Parts B &amp; C.</p>
+<h2>Topology</h2>
+<pre dir="ltr" class="code"><code>                    [ ISP / R3 ]  (optional upstream, Lo0 8.8.8.8)
+                     /        \
+                G0/1/          \G0/1
+                [ R1 ]        [ R2 ]
+                G0/0 \        / G0/0
+                      [ SW1 ]
+                     /       \
+                   PC1       PC2
+     LAN 192.168.1.0/24 – Virtual gateway 192.168.1.254
+</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Device</th>
+<th>Interface</th>
+<th>IP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>G0/0</td>
+<td>192.168.1.1/24</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>G0/0</td>
+<td>192.168.1.2/24</td>
+</tr>
+<tr>
+<td>Virtual GW</td>
+<td>—</td>
+<td>192.168.1.254</td>
+</tr>
+<tr>
+<td>PC1 / PC2</td>
+<td>NIC</td>
+<td>192.168.1.10 / .11, <strong>GW 192.168.1.254</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Part A – HSRP</h2>
+<p><strong>R1 (Active)</strong></p>
+<pre dir="ltr" class="code"><code>interface g0/0
+ ip address 192.168.1.1 255.255.255.0
+ standby version 2
+ standby 1 ip 192.168.1.254
+ standby 1 priority 150
+ standby 1 preempt
+ no shutdown
+</code></pre>
+<p><strong>R2 (Standby)</strong></p>
+<pre dir="ltr" class="code"><code>interface g0/0
+ ip address 192.168.1.2 255.255.255.0
+ standby version 2
+ standby 1 ip 192.168.1.254
+ standby 1 priority 130
+ standby 1 preempt
+ no shutdown
+</code></pre>
+<p>Verify: <code>show standby brief</code> → R1 <strong>Active</strong>, R2 <strong>Standby</strong>.</p>
+<p><strong>Failover test:</strong> <code>ping -t 192.168.1.254</code> from PC1, then <code>shutdown</code> R1 G0/0 → R2 becomes Active after a few lost replies. <code>no shutdown</code> → R1 takes over again because of <code>preempt</code>.</p>
+<h2>Part B – VRRP (replace the standby commands)</h2>
+<pre dir="ltr" class="code"><code>R1:  interface g0/0
+      vrrp 1 ip 192.168.1.254
+      vrrp 1 priority 150
+R2:  interface g0/0
+      vrrp 1 ip 192.168.1.254
+      vrrp 1 priority 130
+</code></pre>
+<p>VRRP preempts by default. Verify: <code>show vrrp brief</code> → R1 <strong>Master</strong>.</p>
+<h2>Part C – GLBP (load balancing)</h2>
+<pre dir="ltr" class="code"><code>R1:  interface g0/0
+      glbp 1 ip 192.168.1.254
+      glbp 1 priority 150
+      glbp 1 preempt
+      glbp 1 load-balancing round-robin
+R2:  interface g0/0
+      glbp 1 ip 192.168.1.254
+      glbp 1 priority 130
+      glbp 1 load-balancing round-robin
+</code></pre>
+<p>Verify: <code>show glbp brief</code> → R1 is <strong>AVG</strong>, both routers are <strong>AVF</strong>s. Run <code>arp -a</code> on PC1 and PC2 – they receive different virtual MACs for 192.168.1.254.</p>
+<h2>Comparison</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>HSRP</th>
+<th>VRRP</th>
+<th>GLBP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standard</td>
+<td>Cisco</td>
+<td>IEEE/IETF</td>
+<td>Cisco</td>
+</tr>
+<tr>
+<td>Roles</td>
+<td>Active / Standby</td>
+<td>Master / Backup</td>
+<td>AVG / AVF</td>
+</tr>
+<tr>
+<td>Load balancing</td>
+<td>No (per group)</td>
+<td>No (per group)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Preempt default</td>
+<td>Off</td>
+<td>On</td>
+<td>Off</td>
+</tr>
+</tbody>
+</table></div></div>
+<nav class="pager"><a href="#lab-12">→ لاب 12</a><a href="#lab-14">لاب 14 ←</a></nav></div></article>
+<article class="lab" id="lab-14" hidden style="--c:var(--security)">
+<div class="labtop band"><a class="back" href="#labs">← كل اللابات</a>
+<span class="lnum">لاب 14</span><h2>الـPort Security</h2><p class="en" dir="ltr">Lab 14 – Switch Port Security</p>
+<label class="done dbig"><input type="checkbox" data-done="lab-14"> طبّقت هذا اللاب</label></div>
+<div class="band labbody"><div class="why"><h3>الفكرة</h3><p>تحدد أي جهاز مسموح له يتصل بكل منفذ، فإذا وصل جهاز غريب يتقفل المنفذ أو يترمى ترافيكه.</p>
+<h3>الأجهزة</h3><p>سويتش 2960 + 3 كمبيوترات + لابتوب مهاجم</p><h3>علامة النجاح</h3><p class="ok">Fa0/1 يصير err-disabled، و Fa0/2 يرمي الترافيك ويزيد العداد، و Fa0/3 يرمي بصمت.</p></div>
+<div class="how"><h3>خطوات التطبيق</h3><ol class="steps"><li>جيب الـMAC حق كل جهاز من ipconfig /all.</li><li>Fa0/1: MAC ثابت (الوضع الافتراضي shutdown).</li><li>Fa0/2: sticky مع maximum 1 و violation restrict.</li><li>Fa0/3: maximum 2 مع violation protect.</li><li>اقفل كل المنافذ اللي ما تستخدمها.</li><li>حط اللابتوب المهاجم بدل كل جهاز وسجّل وش يصير.</li></ol></div></div>
+<div class="band guide"><h3>الدليل الكامل والأوامر</h3><p class="hint">الأوامر بالإنجليزي كما تكتبها في الـCLI. اضغط «نسخ» فوق أي كود، والأفضل تكتبها بيدك عشان تحفظها.</p>
+<div class="md" dir="ltr"><p><strong>Topics:</strong> MAC flooding defense, static &amp; sticky MACs, maximum MACs, violation modes, err-disabled recovery
+<strong>Tool:</strong> Cisco Packet Tracer (2960 switch)</p>
+<h2>Topology</h2>
+<pre dir="ltr" class="code"><code> PC1 ── Fa0/1 ┐
+ PC2 ── Fa0/2 ├─[ SW1 ]
+ PC3 ── Fa0/3 ┘
+ Attacker laptop (used to replace a PC during tests)
+</code></pre>
+<p>All devices in 192.168.1.0/24 (PC1 .1, PC2 .2, PC3 .3, Attacker .100).</p>
+<h2>Configuration – SW1</h2>
+<pre dir="ltr" class="code"><code>enable
+configure terminal
+hostname SW1
+
+! Fa0/1 – static MAC, default violation = shutdown
+interface fa0/1
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address &lt;PC1-MAC&gt;
+ exit
+
+! Fa0/2 – learn automatically (sticky), 1 MAC, restrict
+interface fa0/2
+ switchport mode access
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ exit
+
+! Fa0/3 – 2 MACs allowed, protect
+interface fa0/3
+ switchport mode access
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address &lt;PC3-MAC&gt;
+ switchport port-security violation protect
+ exit
+
+! Shut every unused port – best practice
+interface range fa0/4-24
+ shutdown
+ exit
+end
+</code></pre>
+<blockquote>
+<p>Get each PC's MAC from Desktop → Command Prompt → <code>ipconfig /all</code>. Port security only works on <strong>access</strong> (or trunk) ports, not dynamic ones – that is why <code>switchport mode access</code> comes first.</p>
+</blockquote>
+<h2>Tests</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Action</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Ping between all PCs</td>
+<td>Works; <code>show port-security address</code> lists the MACs (Fa0/2 learned as sticky)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Replace PC1 with the Attacker on Fa0/1, ping</td>
+<td>Fa0/1 → <strong>err-disabled</strong>, link light goes red</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Replace PC2 with the Attacker on Fa0/2, ping</td>
+<td>Traffic dropped, <strong>violation counter increases</strong>, port stays up</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Add the Attacker as a 3rd device on Fa0/3 (through a hub)</td>
+<td>Traffic silently dropped, counter <strong>does not</strong> increase</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Recover the err-disabled port</h2>
+<pre dir="ltr" class="code"><code>interface fa0/1
+ shutdown
+ no shutdown
+</code></pre>
+<p>Optional automatic recovery:</p>
+<pre dir="ltr" class="code"><code>errdisable recovery cause psecure-violation
+errdisable recovery interval 60
+</code></pre>
+<h2>Verification</h2>
+<pre dir="ltr" class="code"><code>show port-security
+show port-security interface fa0/1
+show port-security address
+show interfaces status err-disabled
+show running-config | include sticky
+</code></pre></div>
+<nav class="pager"><a href="#lab-13">→ لاب 13</a><a href="#lab-15">لاب 15 ←</a></nav></div></article>
+<article class="lab" id="lab-15" hidden style="--c:var(--security)">
+<div class="labtop band"><a class="back" href="#labs">← كل اللابات</a>
+<span class="lnum">لاب 15</span><h2>الـDHCP Snooping و DAI</h2><p class="en" dir="ltr">Lab 15 – DHCP Snooping &amp; Dynamic ARP Inspection</p>
+<label class="done dbig"><input type="checkbox" data-done="lab-15"> طبّقت هذا اللاب</label></div>
+<div class="band labbody"><div class="why"><h3>الفكرة</h3><p>تحط سيرفر DHCP مزيف وتشوف كيف يخرب الشبكة، وبعدين تحمي السويتش بحيث ما يقبل DHCP إلا من المنفذ الموثوق.</p>
+<h3>الأجهزة</h3><p>سويتش 2960 + راوتر (DHCP حقيقي) + Server (مزيف) + 2 كمبيوتر</p><h3>علامة النجاح</h3><p class="ok">الكمبيوترات تاخذ دائماً 192.168.1.x، والـshow ip dhcp snooping binding فيه الأجهزة.</p></div>
+<div class="how"><h3>خطوات التطبيق</h3><ol class="steps"><li>جهز الراوتر كسيرفر DHCP لشبكة 192.168.1.0/24.</li><li>شغّل DHCP على السيرفر المزيف بعناوين 10.10.10.x.</li><li>جدد IP الكمبيوترات أكثر من مرة: بعضها ياخذ عنوان مزيف.</li><li>على السويتش: ip dhcp snooping وفعّلها على VLAN 1، وخل منفذ الراوتر trust.</li><li>جدد مرة ثانية، وبعدها فعّل ip arp inspection.</li></ol></div></div>
+<div class="band guide"><h3>الدليل الكامل والأوامر</h3><p class="hint">الأوامر بالإنجليزي كما تكتبها في الـCLI. اضغط «نسخ» فوق أي كود، والأفضل تكتبها بيدك عشان تحفظها.</p>
+<div class="md" dir="ltr"><p><strong>Topics:</strong> Rogue DHCP server, trusted/untrusted ports, binding table, ARP spoofing defense
+<strong>Tool:</strong> Cisco Packet Tracer (2960 switch, 2911 router as DHCP server, Server-PT as rogue). DAI support in Packet Tracer is limited – if a command is rejected, run Part B in GNS3/EVE-NG/CML.</p>
+<h2>Topology</h2>
+<pre dir="ltr" class="code"><code>          [ R1 – legit DHCP ]
+                 | G0/0 → Fa0/24 (trusted)
+   PC1 ── Fa0/1 [ SW1 ] Fa0/10 ── Rogue DHCP server
+   PC2 ── Fa0/2
+</code></pre>
+<h2>R1 – legitimate DHCP server</h2>
+<pre dir="ltr" class="code"><code>hostname R1
+interface g0/0
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+ exit
+ip dhcp excluded-address 192.168.1.1 192.168.1.10
+ip dhcp pool LAN
+ network 192.168.1.0 255.255.255.0
+ default-router 192.168.1.1
+ dns-server 8.8.8.8
+ exit
+</code></pre>
+<h2>Rogue server (Server-PT)</h2>
+<p>Services → DHCP → On. Pool: gateway <strong>10.10.10.1</strong>, start IP <strong>10.10.10.50</strong>. Static IP 10.10.10.1/24.</p>
+<h2>Step 1 – Show the attack</h2>
+<p>Set PC1 and PC2 to DHCP several times (<code>ipconfig /renew</code>). Some get a 10.10.10.x address from the rogue → they lose network access.</p>
+<h2>Part A – DHCP Snooping on SW1</h2>
+<pre dir="ltr" class="code"><code>configure terminal
+ip dhcp snooping
+ip dhcp snooping vlan 1
+no ip dhcp snooping information option
+interface fa0/24
+ ip dhcp snooping trust
+ exit
+interface range fa0/1-2
+ ip dhcp snooping limit rate 10
+ exit
+end
+</code></pre>
+<blockquote>
+<p><code>no ip dhcp snooping information option</code> stops the switch from inserting option 82, which IOS DHCP servers reject by default.</p>
+</blockquote>
+<p>Renew the PCs again → they always receive 192.168.1.x from R1. The rogue's Offers on Fa0/10 are dropped.</p>
+<h2>Part B – Dynamic ARP Inspection</h2>
+<pre dir="ltr" class="code"><code>configure terminal
+ip arp inspection vlan 1
+interface fa0/24
+ ip arp inspection trust
+ exit
+end
+</code></pre>
+<p>DAI checks every ARP packet on untrusted ports against the DHCP snooping binding table. A PC with a manually-set IP (not in the table) will have its ARPs dropped.</p>
+<h2>Verification</h2>
+<pre dir="ltr" class="code"><code>show ip dhcp snooping
+show ip dhcp snooping binding
+show ip arp inspection
+show ip arp inspection vlan 1
+show ip dhcp binding          (on R1)
+</code></pre></div>
+<nav class="pager"><a href="#lab-14">→ لاب 14</a><a href="#lab-16">لاب 16 ←</a></nav></div></article>
+<article class="lab" id="lab-16" hidden style="--c:var(--security)">
+<div class="labtop band"><a class="back" href="#labs">← كل اللابات</a>
+<span class="lnum">لاب 16</span><h2>الـAccess Control Lists</h2><p class="en" dir="ltr">Lab 16 – Access Control Lists (Standard, Extended, Named)</p>
+<label class="done dbig"><input type="checkbox" data-done="lab-16"> طبّقت هذا اللاب</label></div>
+<div class="band labbody"><div class="why"><h3>الفكرة</h3><p>قوائم تسمح أو تمنع ترافيك معين: تمنع جهاز من شبكة، أو تمنع Telnet بس، أو تسمح بالويب بس.</p>
+<h3>الأجهزة</h3><p>2 راوتر 2911 + كمبيوترات + Server</p><h3>علامة النجاح</h3><p class="ok">كل جزء يمنع اللي المفروض يمنعه بس، والعدادات تزيد في show access-lists.</p></div>
+<div class="how"><h3>خطوات التطبيق</h3><ol class="steps"><li>جهز الراوترين مع OSPF وتأكد إن كل شي يوصل.</li><li>Standard ACL على R2 (قريب من الوجهة) يمنع PC1.</li><li>نفس الشي بـNamed ACL، وجرب تحذف سطر برقمه.</li><li>Extended ACL على R1 (قريب من المصدر) يمنع Telnet من PC1 بس.</li><li>Named Extended يسمح لـPC2 بالويب بس للسيرفر.</li><li>احمِ الـvty بـaccess-class.</li></ol></div></div>
+<div class="band guide"><h3>الدليل الكامل والأوامر</h3><p class="hint">الأوامر بالإنجليزي كما تكتبها في الـCLI. اضغط «نسخ» فوق أي كود، والأفضل تكتبها بيدك عشان تحفظها.</p>
+<div class="md" dir="ltr"><p><strong>Topics:</strong> Numbered &amp; named ACLs, wildcard masks, ACL placement, implicit deny, VTY protection
+<strong>Tool:</strong> Cisco Packet Tracer (two 2911 routers)</p>
+<h2>Topology</h2>
+<pre dir="ltr" class="code"><code> PC1 172.16.0.2 ┐                                   ┌ PC3 172.16.1.2
+ PC2 172.16.0.3 ┴─SW─ G0/0 [ R1 ] G0/1 ── 23.0.0.0/30 ── G0/1 [ R2 ] G0/0 ─SW─┘
+                     172.16.0.1   .1               .2      172.16.1.1
+</code></pre>
+<h2>Base configuration (OSPF so everything can ping)</h2>
+<p><strong>R1</strong></p>
+<pre dir="ltr" class="code"><code>hostname R1
+interface g0/0
+ ip address 172.16.0.1 255.255.255.0
+ no shutdown
+interface g0/1
+ ip address 23.0.0.1 255.255.255.252
+ no shutdown
+ exit
+router ospf 1
+ router-id 1.1.1.1
+ network 172.16.0.0 0.0.0.255 area 0
+ network 23.0.0.0 0.0.0.3 area 0
+ exit
+</code></pre>
+<p><strong>R2</strong></p>
+<pre dir="ltr" class="code"><code>hostname R2
+enable secret class123
+interface g0/0
+ ip address 172.16.1.1 255.255.255.0
+ no shutdown
+interface g0/1
+ ip address 23.0.0.2 255.255.255.252
+ no shutdown
+ exit
+router ospf 1
+ router-id 2.2.2.2
+ network 172.16.1.0 0.0.0.255 area 0
+ network 23.0.0.0 0.0.0.3 area 0
+ exit
+line vty 0 4
+ password telnet123
+ login
+ exit
+</code></pre>
+<p>Check: every PC pings every PC, and PC1/PC2 can <code>telnet 23.0.0.2</code>.</p>
+<blockquote>
+<p>Do each part on its own: remove the previous part's ACL (<code>no ip access-group ...</code> on the interface) before starting the next one.</p>
+</blockquote>
+<h2>Part A – Standard numbered ACL</h2>
+<p><strong>Goal:</strong> PC1 must not reach the 172.16.1.0/24 LAN. Standard ACL → place it <strong>close to the destination</strong> (R2 G0/0 out).</p>
+<pre dir="ltr" class="code"><code>R2(config)# access-list 10 deny host 172.16.0.2
+R2(config)# access-list 10 permit any
+R2(config)# interface g0/0
+R2(config-if)# ip access-group 10 out
+</code></pre>
+<p>Test: PC1 → PC3 ❌ · PC2 → PC3 ✅. Then remove it: <code>no ip access-group 10 out</code> and <code>no access-list 10</code>.</p>
+<h2>Part B – Standard named ACL</h2>
+<pre dir="ltr" class="code"><code>R2(config)# ip access-list standard BLOCK-PC1
+R2(config-std-nacl)# 10 deny host 172.16.0.2
+R2(config-std-nacl)# 20 permit any
+R2(config-std-nacl)# exit
+R2(config)# interface g0/0
+R2(config-if)# ip access-group BLOCK-PC1 out
+</code></pre>
+<p>Edit it without retyping – allow PC1 again by deleting line 10:</p>
+<pre dir="ltr" class="code"><code>R2(config)# ip access-list standard BLOCK-PC1
+R2(config-std-nacl)# no 10
+</code></pre>
+<h2>Part C – Extended numbered ACL</h2>
+<p><strong>Goal:</strong> PC1 can't Telnet to R2, everything else allowed. Extended ACL → place it <strong>close to the source</strong> (R1 G0/0 in).</p>
+<pre dir="ltr" class="code"><code>R1(config)# access-list 110 deny tcp host 172.16.0.2 host 23.0.0.2 eq telnet
+R1(config)# access-list 110 deny tcp host 172.16.0.2 host 172.16.1.1 eq telnet
+R1(config)# access-list 110 permit ip any any
+R1(config)# interface g0/0
+R1(config-if)# ip access-group 110 in
+</code></pre>
+<p>Test: PC1 <code>telnet 23.0.0.2</code> ❌, PC1 ping 23.0.0.2 ✅, PC2 telnet ✅.</p>
+<h2>Part D – Extended named ACL (web only to a server)</h2>
+<p>Add a Server-PT 172.16.1.10 on R2's LAN with HTTP on. Allow PC2 only HTTP/HTTPS to it, block PC2 ping to it:</p>
+<pre dir="ltr" class="code"><code>R1(config)# ip access-list extended PC2-WEB-ONLY
+R1(config-ext-nacl)# 10 permit tcp host 172.16.0.3 host 172.16.1.10 eq 80
+R1(config-ext-nacl)# 20 permit tcp host 172.16.0.3 host 172.16.1.10 eq 443
+R1(config-ext-nacl)# 30 deny ip host 172.16.0.3 host 172.16.1.10
+R1(config-ext-nacl)# 40 permit ip any any
+R1(config-ext-nacl)# exit
+R1(config)# interface g0/0
+R1(config-if)# no ip access-group 110 in
+R1(config-if)# ip access-group PC2-WEB-ONLY in
+</code></pre>
+<p>Test from PC2: web browser <code>http://172.16.1.10</code> ✅, ping 172.16.1.10 ❌.</p>
+<h2>Part E – Protect VTY lines (only the admin PC may Telnet/SSH)</h2>
+<pre dir="ltr" class="code"><code>R2(config)# access-list 5 permit host 172.16.0.3
+R2(config)# line vty 0 4
+R2(config-line)# access-class 5 in
+</code></pre>
+<h2>Verification</h2>
+<pre dir="ltr" class="code"><code>show access-lists              (watch the match counters)
+show ip access-lists
+show ip interface g0/0         (which ACL is applied, and direction)
+show running-config | section access
+</code></pre>
+<h2>Rules to remember</h2>
+<ul>
+<li>Top-down, first match wins, <strong>implicit deny any</strong> at the end.</li>
+<li>One ACL per interface, per direction, per protocol.</li>
+<li>Standard: 1–99, 1300–1999 · Extended: 100–199, 2000–2699.</li>
+</ul></div>
+<nav class="pager"><a href="#lab-15">→ لاب 15</a><a href="#lab-17">لاب 17 ←</a></nav></div></article>
+<article class="lab" id="lab-17" hidden style="--c:var(--services)">
+<div class="labtop band"><a class="back" href="#labs">← كل اللابات</a>
+<span class="lnum">لاب 17</span><h2>الـNAT والـPAT</h2><p class="en" dir="ltr">Lab 17 – NAT: Static, Dynamic &amp; PAT (Overload)</p>
+<label class="done dbig"><input type="checkbox" data-done="lab-17"> طبّقت هذا اللاب</label></div>
+<div class="band labbody"><div class="why"><h3>الفكرة</h3><p>أجهزة الشركة عندها عناوين خاصة ما تطلع للإنترنت. الـNAT يحولها لعناوين عامة.</p>
+<h3>الأجهزة</h3><p>2 راوتر (الشركة والـISP) + كمبيوترات + 2 Server</p><h3>علامة النجاح</h3><p class="ok">قبل الـNAT ما يوصل الـping لـ8.8.8.8، وبعده يوصل ويظهر جدول التحويلات.</p></div>
+<div class="how"><h3>خطوات التطبيق</h3><ol class="steps"><li>جهز الراوترين وحط default route على راوتر الشركة باتجاه الـISP.</li><li>على راوتر الشركة: ip nat inside على منفذ الـLAN و ip nat outside على منفذ الـISP.</li><li>Static NAT: انشر السيرفر الداخلي على 1.1.1.3.</li><li>Dynamic NAT: Pool من 1.1.1.4 إلى 1.1.1.6.</li><li>PAT: كل الأجهزة على IP المنفذ مع overload.</li><li>شغّل show ip nat translations بعد كل جزء.</li></ol></div></div>
+<div class="band guide"><h3>الدليل الكامل والأوامر</h3><p class="hint">الأوامر بالإنجليزي كما تكتبها في الـCLI. اضغط «نسخ» فوق أي كود، والأفضل تكتبها بيدك عشان تحفظها.</p>
+<div class="md" dir="ltr"><p><strong>Topics:</strong> Inside/outside, inside local/global, NAT pool, PAT, default route to ISP
+<strong>Tool:</strong> Cisco Packet Tracer (two 2911 routers, Server-PT)</p>
+<h2>Topology</h2>
+<pre dir="ltr" class="code"><code> PC1 172.16.0.10 ┐                                                    Web server
+ PC2 172.16.0.11 ┼─SW─ G0/0 [ COMPANY ] G0/1 ── 1.1.1.0/29 ── G0/1 [ ISP ] G0/0 ── 8.8.8.8
+ Srv 172.16.0.100┘      172.16.0.1   inside   .2   outside   .1      8.8.8.1
+</code></pre>
+<p>Public block from the ISP: <strong>1.1.1.0/29</strong> → usable 1.1.1.1–1.1.1.6 (ISP .1, COMPANY .2, free .3–.6).</p>
+<h2>Base configuration</h2>
+<p><strong>ISP</strong> (knows nothing about 172.16.0.0 – just like the real Internet)</p>
+<pre dir="ltr" class="code"><code>hostname ISP
+interface g0/0
+ ip address 8.8.8.1 255.255.255.0
+ no shutdown
+interface g0/1
+ ip address 1.1.1.1 255.255.255.248
+ no shutdown
+ exit
+</code></pre>
+<p><strong>COMPANY</strong></p>
+<pre dir="ltr" class="code"><code>hostname COMPANY
+interface g0/0
+ ip address 172.16.0.1 255.255.255.0
+ ip nat inside
+ no shutdown
+interface g0/1
+ ip address 1.1.1.2 255.255.255.248
+ ip nat outside
+ no shutdown
+ exit
+ip route 0.0.0.0 0.0.0.0 1.1.1.1
+</code></pre>
+<p>Before NAT: PC1 → 8.8.8.8 fails (ISP has no route back to 172.16.0.0) ❌.</p>
+<h2>Part A – Static NAT (publish the internal server)</h2>
+<pre dir="ltr" class="code"><code>COMPANY(config)# ip nat inside source static 172.16.0.100 1.1.1.3
+</code></pre>
+<p>Test: from the 8.8.8.8 server, ping / browse <strong>1.1.1.3</strong> → reaches 172.16.0.100 ✅.</p>
+<h2>Part B – Dynamic NAT with a pool</h2>
+<pre dir="ltr" class="code"><code>COMPANY(config)# access-list 1 permit 172.16.0.0 0.0.0.255
+COMPANY(config)# ip nat pool PUBLIC 1.1.1.4 1.1.1.6 netmask 255.255.255.248
+COMPANY(config)# ip nat inside source list 1 pool PUBLIC
+</code></pre>
+<p>Test: PC1 and PC2 ping 8.8.8.8 ✅ → each gets its own public address. Only 3 inside hosts can go out at once.</p>
+<h2>Part C – PAT / Overload (everyone shares the interface IP)</h2>
+<p>Remove Part B first:</p>
+<pre dir="ltr" class="code"><code>COMPANY(config)# no ip nat inside source list 1 pool PUBLIC
+COMPANY(config)# no ip nat pool PUBLIC
+COMPANY(config)# ip nat inside source list 1 interface g0/1 overload
+</code></pre>
+<p>Test: all PCs ping / browse 8.8.8.8 ✅ – translations share 1.1.1.2 with different port numbers.</p>
+<blockquote>
+<p>Variation: <code>ip nat inside source list 1 pool PUBLIC overload</code> = PAT using a pool.</p>
+</blockquote>
+<h2>Verification</h2>
+<pre dir="ltr" class="code"><code>show ip nat translations
+show ip nat statistics
+clear ip nat translation *
+debug ip nat        (turn off with: undebug all)
+</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inside local</td>
+<td>172.16.0.10</td>
+</tr>
+<tr>
+<td>Inside global</td>
+<td>1.1.1.2:1025</td>
+</tr>
+<tr>
+<td>Outside global</td>
+<td>8.8.8.8</td>
+</tr>
+</tbody>
+</table></div></div>
+<nav class="pager"><a href="#lab-16">→ لاب 16</a><a href="#lab-18">لاب 18 ←</a></nav></div></article>
+<article class="lab" id="lab-18" hidden style="--c:var(--services)">
+<div class="labtop band"><a class="back" href="#labs">← كل اللابات</a>
+<span class="lnum">لاب 18</span><h2>الـDHCP والـRelay والـDNS</h2><p class="en" dir="ltr">Lab 18 – Router as DHCP Server, DHCP Relay &amp; DNS</p>
+<label class="done dbig"><input type="checkbox" data-done="lab-18"> طبّقت هذا اللاب</label></div>
+<div class="band labbody"><div class="why"><h3>الفكرة</h3><p>الراوتر يوزع العناوين تلقائياً حتى لشبكة ثانية خلف راوتر ثاني، وتفتح المواقع بالاسم بدل الـIP.</p>
+<h3>الأجهزة</h3><p>2 راوتر + Server للـDNS + كمبيوترات</p><h3>علامة النجاح</h3><p class="ok">الشبكتين تاخذ عناوين، والـping بالاسم يشتغل، وshow ip dhcp binding فيه كل الأجهزة.</p></div>
+<div class="how"><h3>خطوات التطبيق</h3><ol class="steps"><li>على R1: excluded-address ثم ip dhcp pool لشبكة LAN-A.</li><li>أضف pool ثاني لشبكة LAN-B وطريق static لها.</li><li>على R2: ip helper-address 10.0.0.1 على منفذ LAN-B.</li><li>شغّل خدمة DNS في السيرفر وأضف سجلات A.</li><li>خل الكمبيوترات DHCP وافتح web.ccnalab.local.</li></ol></div></div>
+<div class="band guide"><h3>الدليل الكامل والأوامر</h3><p class="hint">الأوامر بالإنجليزي كما تكتبها في الـCLI. اضغط «نسخ» فوق أي كود، والأفضل تكتبها بيدك عشان تحفظها.</p>
+<div class="md" dir="ltr"><p><strong>Topics:</strong> DHCP pool, excluded addresses, DORA, <code>ip helper-address</code>, DNS server &amp; local host names
+<strong>Tool:</strong> Cisco Packet Tracer (two 2911 routers, Server-PT for DNS)</p>
+<h2>Topology</h2>
+<pre dir="ltr" class="code"><code> LAN-A 192.168.1.0/24                                  LAN-B 192.168.2.0/24
+ PC1, PC2, DNS-Srv(.2) ─SW─ G0/0 [ R1 ] G0/1 ── 10.0.0.0/30 ── G0/1 [ R2 ] G0/0 ─SW─ PC3, PC4
+                            .1   (DHCP server)    .1        .2         .1 (relay)
+</code></pre>
+<h2>Part A – DHCP server on R1 (for LAN-A)</h2>
+<pre dir="ltr" class="code"><code>hostname R1
+interface g0/0
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+interface g0/1
+ ip address 10.0.0.1 255.255.255.252
+ no shutdown
+ exit
+ip dhcp excluded-address 192.168.1.1 192.168.1.10
+ip dhcp pool LAN-A
+ network 192.168.1.0 255.255.255.0
+ default-router 192.168.1.1
+ dns-server 192.168.1.2
+ domain-name ccnalab.local
+ lease 7
+ exit
+</code></pre>
+<p>Set PC1/PC2 to DHCP → they get 192.168.1.11+ ✅.</p>
+<h2>Part B – DHCP relay for LAN-B</h2>
+<p>R1 also serves LAN-B. Add a second pool on R1 and routing between the routers:</p>
+<pre dir="ltr" class="code"><code>R1(config)# ip dhcp excluded-address 192.168.2.1 192.168.2.10
+R1(config)# ip dhcp pool LAN-B
+R1(dhcp-config)#  network 192.168.2.0 255.255.255.0
+R1(dhcp-config)#  default-router 192.168.2.1
+R1(dhcp-config)#  dns-server 192.168.1.2
+R1(dhcp-config)#  exit
+R1(config)# ip route 192.168.2.0 255.255.255.0 10.0.0.2
+</code></pre>
+<p><strong>R2</strong></p>
+<pre dir="ltr" class="code"><code>hostname R2
+interface g0/1
+ ip address 10.0.0.2 255.255.255.252
+ no shutdown
+interface g0/0
+ ip address 192.168.2.1 255.255.255.0
+ ip helper-address 10.0.0.1
+ no shutdown
+ exit
+ip route 192.168.1.0 255.255.255.0 10.0.0.1
+</code></pre>
+<p>DHCP Discover is a broadcast, so routers drop it – <code>ip helper-address</code> turns it into a unicast toward R1. PC3/PC4 get 192.168.2.11+ ✅.</p>
+<h2>Part C – DNS</h2>
+<p><strong>Option 1 (Packet Tracer):</strong> DNS-Srv 192.168.1.2 → Services → DNS → On. Add A records:
+<code>r1.ccnalab.local → 192.168.1.1</code>, <code>web.ccnalab.local → 192.168.1.2</code> (turn HTTP on too).
+From any PC: <code>ping r1.ccnalab.local</code> and browse <code>http://web.ccnalab.local</code> ✅.</p>
+<p><strong>Option 2 (real IOS / GNS3) – router as DNS:</strong></p>
+<pre dir="ltr" class="code"><code>R1(config)# ip dns server
+R1(config)# ip domain-lookup
+R1(config)# ip name-server 8.8.8.8 8.8.4.4
+R1(config)# ip host pc1 192.168.1.11
+R1(config)# ip host web 192.168.1.2
+</code></pre>
+<h2>Verification</h2>
+<pre dir="ltr" class="code"><code>show ip dhcp binding
+show ip dhcp pool
+show ip dhcp conflict
+show ip dhcp server statistics
+ipconfig /all          (on PCs)
+nslookup web.ccnalab.local
+</code></pre>
+<p>Use Simulation mode with the DHCP filter to watch <strong>Discover → Offer → Request → Ack</strong>.</p></div>
+<nav class="pager"><a href="#lab-17">→ لاب 17</a><a href="#lab-19">لاب 19 ←</a></nav></div></article>
+<article class="lab" id="lab-19" hidden style="--c:var(--access)">
+<div class="labtop band"><a class="back" href="#labs">← كل اللابات</a>
+<span class="lnum">لاب 19</span><h2>الشبكة اللاسلكية مع WLC</h2><p class="en" dir="ltr">Lab 19 – Wireless LAN with a Controller (WLC + Lightweight AP)</p>
+<label class="done dbig"><input type="checkbox" data-done="lab-19"> طبّقت هذا اللاب</label></div>
+<div class="band labbody"><div class="why"><h3>الفكرة</h3><p>تبني شبكة Wi-Fi بطريقة الشركات: Access Point خفيف تتحكم فيه وحدة تحكم مركزية (WLC).</p>
+<h3>الأجهزة</h3><p>WLC-2504 + Access Point (LAP) + راوتر + سويتش + لابتوب</p><h3>علامة النجاح</h3><p class="ok">الـAP يظهر في صفحة الـWLC، واللابتوب ياخذ IP ويسوي ping للراوتر.</p></div>
+<div class="how"><h3>خطوات التطبيق</h3><ol class="steps"><li>جهز الراوتر كـGateway وسيرفر DHCP لشبكة 192.168.10.0/24.</li><li>ادخل على صفحة الـWLC من المتصفح وسوّ الإعداد الأولي.</li><li>أنشئ SSID باسم CCNA-LAB بحماية WPA2 و AES.</li><li>شغّل الـAccess Point ووصله بالسويتش.</li><li>ركّب كرت Wireless في اللابتوب واتصل بالشبكة.</li></ol></div></div>
+<div class="band guide"><h3>الدليل الكامل والأوامر</h3><p class="hint">الأوامر بالإنجليزي كما تكتبها في الـCLI. اضغط «نسخ» فوق أي كود، والأفضل تكتبها بيدك عشان تحفظها.</p>
+<div class="md" dir="ltr"><p><strong>Topics:</strong> WLC GUI setup, lightweight APs (CAPWAP), SSID, WPA2-PSK/AES, DHCP for wireless clients
+<strong>Tool:</strong> Cisco Packet Tracer (WLC-2504, LAP-PT / 3702i, 2911 router, 2960 switch, laptop/smartphone)</p>
+<h2>Topology</h2>
+<pre dir="ltr" class="code"><code>            [ R1 – gateway + DHCP ]
+                    | G0/0 192.168.10.1
+                 [ SW1 ]
+          Fa0/1 /   |   \ Fa0/3
+  [ WLC 192.168.10.2 ] |  [ Admin PC ]
+                    Fa0/2
+                  [ LAP ]  ))) SSID: CCNA-LAB
+                           Laptop / Phone
+</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Device</th>
+<th>IP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1 G0/0</td>
+<td>192.168.10.1/24</td>
+</tr>
+<tr>
+<td>WLC management</td>
+<td>192.168.10.2/24</td>
+</tr>
+<tr>
+<td>Admin PC</td>
+<td>192.168.10.5/24 (static)</td>
+</tr>
+<tr>
+<td>LAP &amp; clients</td>
+<td>DHCP from R1</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Step 1 – Router &amp; DHCP</h2>
+<pre dir="ltr" class="code"><code>hostname R1
+interface g0/0
+ ip address 192.168.10.1 255.255.255.0
+ no shutdown
+ exit
+ip dhcp excluded-address 192.168.10.1 192.168.10.20
+ip dhcp pool WLAN
+ network 192.168.10.0 255.255.255.0
+ default-router 192.168.10.1
+ option 43 hex f104.c0a8.0a02
+ exit
+</code></pre>
+<blockquote>
+<p>Option 43 tells the AP where the WLC is (f1 = type, 04 = length, c0a8.0a02 = 192.168.10.2). In a flat lab the AP usually finds the WLC by broadcast anyway.</p>
+</blockquote>
+<h2>Step 2 – Initial WLC setup (GUI wizard)</h2>
+<ol>
+<li>Connect the Admin PC, browse to the WLC address (<code>http://192.168.10.2</code> after you set it in Config → Management, or <code>192.168.1.1</code> on the service port).</li>
+<li>Create the admin account (e.g. <code>admin</code> / <code>Admin@123</code>).</li>
+<li>System name <code>WLC1</code>, country, NTP; <strong>Management IP 192.168.10.2/24, gateway 192.168.10.1, VLAN 0 (untagged)</strong>.</li>
+<li>Create the WLAN: SSID <strong>CCNA-LAB</strong>, security <strong>WPA2 Personal</strong>, AES, passphrase of 8+ characters (18+ recommended).</li>
+<li>Apply → reboot the WLC.</li>
+</ol>
+<h2>Step 3 – Join the access point</h2>
+<p>Power the LAP (power adapter in the Physical tab), connect it to Fa0/2. It gets a DHCP address, builds a <strong>CAPWAP</strong> tunnel to the WLC and downloads the SSID. Check the WLC GUI → <strong>Monitor → Access Points</strong>.</p>
+<h2>Step 4 – Connect clients</h2>
+<p>Laptop: replace the wired NIC with a wireless module (Physical tab) → Desktop → PC Wireless → connect to <strong>CCNA-LAB</strong> with the passphrase. It should get 192.168.10.21+.</p>
+<h2>Verification</h2>
+<ul>
+<li>WLC GUI: Monitor → Clients shows the laptop.</li>
+<li>Laptop <code>ipconfig</code> shows a DHCP address; ping 192.168.10.1 ✅.</li>
+<li>R1: <code>show ip dhcp binding</code> lists the AP and the wireless clients.</li>
+</ul>
+<h2>Security notes</h2>
+<ul>
+<li>Avoid Open, WEP and WPA/TKIP.</li>
+<li>Enterprise networks should use <strong>WPA2/WPA3-Enterprise (802.1X + RADIUS)</strong>; PSK is for small sites.</li>
+</ul></div>
+<nav class="pager"><a href="#lab-18">→ لاب 18</a></nav></div></article>
+</div>
+
+<style>
+.foot{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+</style>
+<footer class="band foot"><div class="wrap">
+<span>إعداد رائد النعيري، من دورة CCNA وتطبيقها العملي.</span>
+<a href="https://github.com/gladiuss-coder/ccna-labs" dir="ltr">github.com/gladiuss-coder/ccna-labs</a>
+</div></footer>
+
+<script>
+{
+const DOM=[{"k": "fund", "n": "أساسيات الشبكات", "w": 20, "items": ["t1", "t2", "t8", "t9", "t15", "t20"]}, {"k": "access", "n": "الوصول للشبكة", "w": 20, "items": ["t3", "t4", "t5", "t6", "t19", "lab-01", "lab-02", "lab-03", "lab-05", "lab-06", "lab-07", "lab-19"]}, {"k": "connect", "n": "الاتصال عبر IP", "w": 25, "items": ["t7", "t10", "t11", "lab-08", "lab-09", "lab-10", "lab-11", "lab-12", "lab-13"]}, {"k": "services", "n": "خدمات IP", "w": 10, "items": ["t16", "t17", "t18", "lab-17", "lab-18"]}, {"k": "security", "n": "أساسيات الأمن", "w": 15, "items": ["t12", "t13", "t14", "lab-04", "lab-14", "lab-15", "lab-16"]}, {"k": "auto", "n": "الأتمتة والبرمجة", "w": 10, "items": ["t21"]}];
+const Q=[
+["كم بت في عنوان IPv4؟",["16","32","64","128"],1,"IPv4 = 4 Octets × 8 بت = 32 بت."],
+["أي عنوان من هذي Private؟",["172.32.1.1","11.0.0.1","172.20.5.4","192.169.1.1"],2,"الخاص في Class B من 172.16.0.0 إلى 172.31.255.255."],
+["كم جهاز تقدر تستخدم في شبكة /26؟",["64","62","30","126"],1,"2^6 − 2 = 62 (ننقص عنوان الشبكة والـBroadcast)."],
+["الـWildcard للماسك 255.255.255.252 هو:",["0.0.0.3","0.0.0.252","255.255.255.3","0.0.0.4"],0,"255.255.255.255 − 255.255.255.252 = 0.0.0.3."],
+["السويتش يقرر وين يرسل الـFrame بناءً على:",["IP الوجهة","MAC الوجهة","MAC المصدر","رقم المنفذ"],1,"يدور MAC الوجهة في جدول الـMAC؛ وإذا ما لقاه يرسله لكل المنافذ."],
+["أي كيبل تستخدم بين سويتشين (أجهزة متشابهة)؟",["Straight-through","Crossover","Rollover","Console"],1,"الأجهزة المتشابهة تاخذ Crossover (والأجهزة الحديثة فيها Auto-MDIX)."],
+["وظيفة الـTrunk port:",["يحمل VLAN واحدة","يحمل عدة VLANs بوسم 802.1Q","يقفل الـLoop","يوزع IP"],1,"الـTrunk يحمل أكثر من VLAN ويوسم كل Frame برقم الـVLAN."],
+["أي وضعين في LACP ما يكوّنون EtherChannel؟",["active + passive","active + active","passive + passive","on + on"],2,"Passive ينتظر الطرف الثاني يبادر، فإذا الاثنين Passive ما يبدأ أحد."],
+["في الـSTP مين يصير الـRoot Bridge؟",["أعلى Bridge ID","أقل Bridge ID","أسرع سويتش","أول سويتش يشتغل"],1,"الأقل Priority، وإذا تساوت فالأقل MAC."],
+["وظيفة BPDU Guard:",["يسرّع الـConvergence","يقفل المنفذ إذا وصله BPDU","ينتخب الـRoot","يشفر الـBPDU"],1,"يحط المنفذ err-disabled لو انوصل فيه سويتش، ويُستخدم مع PortFast."],
+["الـAdministrative Distance للـOSPF:",["90","100","110","120"],2,"Connected 0، Static 1، EIGRP 90، OSPF 110، RIP 120."],
+["متى يستخدم الراوتر الـFloating Static Route؟",["دائماً","إذا طاح المسار الأفضل منه","بس للـIPv6","بدل الـDefault route"],1,"الـAD حقه أعلى، فما يدخل الجدول إلا إذا اختفى المسار الأساسي."],
+["Hello و Dead timers الافتراضية في OSPF على Ethernet:",["5 و 20","10 و 40","30 و 120","60 و 180"],1,"Hello كل 10 ثواني و Dead بعد 40 ثانية، ولازم تتطابق بين الجيران."],
+["الأمر اللي بدونه الراوتر ما يوجّه IPv6:",["ipv6 enable","ipv6 unicast-routing","ipv6 router ospf","ip routing"],1,"ipv6 unicast-routing يفعّل توجيه IPv6 على الراوتر."],
+["عناوين Link-Local في IPv6 تبدأ بـ:",["2000::/3","FC00::/7","FE80::/10","FF00::/8"],2,"FE80::/10 للرابط المحلي، وما تتوجه خارجه."],
+["في HSRP الأولوية الافتراضية:",["0","100","150","255"],1,"100، والأعلى يصير Active، وتحتاج preempt عشان يرجع Active."],
+["الـStandard ACL يفلتر حسب:",["عنوان المصدر فقط","المصدر والوجهة","المنفذ والبروتوكول","الـMAC"],0,"عشان كذا نحطه قريب من الوجهة."],
+["كل ACL في آخرها سطر مخفي:",["permit any","deny any","log","permit ip any any"],1,"Implicit deny، فلازم يكون فيه permit واحد على الأقل."],
+["الـNAT اللي يخلي كل الأجهزة تطلع بـIP عام واحد:",["Static NAT","Dynamic NAT","PAT (Overload)","NAT64"],2,"PAT يفرّق بين الأجهزة بأرقام المنافذ."],
+["أي واحد آمن من هذي؟",["Telnet","SNMPv2c","SSHv2","WEP"],2,"SSHv2 مشفر. Telnet و SNMPv2c يرسلون كل شي مكشوف، و WEP مكسور."]
+];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let st={};try{st=JSON.parse(localStorage.getItem('ccna-done')||'{}')}catch(e){st={}}
+const save=()=>{try{localStorage.setItem('ccna-done',JSON.stringify(st))}catch(e){}};
+
+/* progress */
+function paint(){
+  $$('[data-done]').forEach(c=>{c.checked=!!st[c.dataset.done]});
+  $$('[data-st]').forEach(s=>{s.textContent=st[s.dataset.st]?'✓ طبقته':''});
+  const all=DOM.flatMap(d=>d.items),n=all.filter(k=>st[k]).length;
+  $('#pct').textContent=Math.round(n/all.length*100)+'%';
+  draw();
+}
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.done;if(!k)return;st[k]=e.target.checked;if(!st[k])delete st[k];save();paint();});
+
+/* route map */
+const map=$('#map');
+function draw(){
+  const W=map.clientWidth,narrow=W<620,H=narrow?DOM.length*70+20:250;map.style.height=H+'px';
+  const r=22,pts=DOM.map((d,i)=>narrow?{x:W-40,y:40+i*70}:{x:W-60-i*(W-120)/(DOM.length-1),y:118});
+  let s=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">`;
+  s+=narrow?`<line x1="${W-40}" y1="40" x2="${W-40}" y2="${40+(DOM.length-1)*70}" stroke="rgba(255,255,255,.55)" stroke-width="4"/>`
+           :`<line x1="${pts[0].x}" y1="118" x2="${pts[pts.length-1].x}" y2="118" stroke="rgba(255,255,255,.55)" stroke-width="4"/>`;
+  DOM.forEach((d,i)=>{
+    const p=pts[i],done=d.items.filter(k=>st[k]).length,f=done/d.items.length,C=2*Math.PI*(r+5);
+    const up=i%2===0;
+    s+=`<a href="#dom-${d.k}" tabindex="0" aria-label="${d.n}"><circle class="ring" cx="${p.x}" cy="${p.y}" r="${r+5}" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="5"/>`;
+    if(f>0)s+=`<circle cx="${p.x}" cy="${p.y}" r="${r+5}" fill="none" stroke="#ffd84a" stroke-width="5" stroke-dasharray="${C*f} ${C}" transform="rotate(-90 ${p.x} ${p.y})" stroke-linecap="round"/>`;
+    s+=`<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="#fff"/><text x="${p.x}" y="${p.y+5}" text-anchor="middle" style="fill:#1240e0;font:700 14px 'JetBrains Mono',monospace">${d.w}%</text>`;
+    if(narrow){s+=`<text x="${p.x-r-16}" y="${p.y-2}" text-anchor="start" direction="rtl" style="font-size:16px;font-weight:700">${d.n}</text><text x="${p.x-r-16}" y="${p.y+19}" text-anchor="start" direction="rtl" style="font-size:13px;opacity:.8">${done} من ${d.items.length} منجز</text>`;}
+    else{const ty=up?p.y-50:p.y+56;s+=`<text x="${p.x}" y="${ty}" text-anchor="middle" style="font-size:15px;font-weight:700">${d.n}</text><text x="${p.x}" y="${ty+20}" text-anchor="middle" style="font-size:13px;opacity:.8">${done} من ${d.items.length}</text>`;}
+    s+='</a>';
+  });
+  map.innerHTML=s+'</svg>';
+}
+const mro=new ResizeObserver(draw);mro.observe(map);
+
+/* views */
+function route(){
+  const h=location.hash.slice(1),lab=/^lab-\d\d$/.test(h)&&document.getElementById(h);
+  $$('.lab').forEach(a=>a.hidden=a!==lab);
+  $('#main').hidden=!!lab;
+  if(lab){window.scrollTo(0,0);}
+  else if(h.startsWith('t')&&document.getElementById(h)){document.getElementById(h).open=true;}
+}
+addEventListener('hashchange',route);
+
+/* copy buttons */
+$$('pre').forEach(p=>{const b=document.createElement('button');b.className='copy';b.type='button';b.textContent='نسخ';
+  b.onclick=()=>{const t=p.querySelector('code').innerText;navigator.clipboard.writeText(t).then(()=>{b.textContent='تم النسخ';setTimeout(()=>b.textContent='نسخ',1500)}).catch(()=>{const r=document.createRange();r.selectNodeContents(p.querySelector('code'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent='انسخ المحدد'});};
+  p.classList.add('code');p.appendChild(b);});
+
+/* filters + search */
+let filt='all';
+function apply(){
+  const q=$('#q').value.trim().toLowerCase();let shown=0;
+  $$('.card').forEach(c=>{const k=c.dataset.k,art=document.getElementById(k);
+    const text=(c.textContent+' '+(q?art.textContent:'')).toLowerCase();
+    const okF=filt==='all'||(filt==='todo'?!st[k]:c.dataset.d===filt);
+    const ok=okF&&(!q||text.includes(q));c.hidden=!ok;if(ok)shown++;});
+  $('#none').hidden=shown>0;
+  $$('.topic').forEach(t=>{const ok=!q||t.textContent.toLowerCase().includes(q);t.hidden=!ok;if(q&&ok)t.open=true;});
+  $$('.dom').forEach(d=>{d.hidden=!d.querySelector('.topic:not([hidden])');});
+}
+$('#q').addEventListener('input',()=>{if($('#main').hidden)location.hash='topics';apply();});
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;$$('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));apply();});
+
+/* subnet calculator */
+const toN=a=>a.split('.').reduce((n,o)=>n*256+ +o,0),toIP=n=>[24,16,8,0].map(s=>Math.floor(n/2**s)%256).join('.');
+function calc(){
+  const v=$('#ip').value.trim(),m=v.match(/^(\d{1,3}(?:\.\d{1,3}){3})\s*\/\s*(\d{1,2})$/);
+  const kv=$('#skv'),res=$('#sres'),err=$('#serr');
+  if(!m||m[1].split('.').some(o=>+o>255)||+m[2]>32){err.textContent='اكتب العنوان بهالشكل: 192.168.1.10/24';res.textContent='';kv.innerHTML='';return;}
+  err.textContent='';const ip=toN(m[1]),c=+m[2],size=2**(32-c),net=Math.floor(ip/size)*size,bc=net+size-1,mask=2**32-size;
+  const hosts=c>=31?(c===32?1:2):size-2,first=c>=31?net:net+1,last=c>=31?bc:bc-1;
+  const cls=(o=>o<128?'A':o<192?'B':o<224?'C':o<240?'D':'E')(+m[1].split('.')[0]);
+  const bin=mask.toString(2).padStart(32,'0').match(/.{8}/g).join('.');
+  res.textContent=`${toIP(net)}/${c}`;
+  const rows=[['الماسك',toIP(mask)],['الـWildcard',toIP(2**32-1-mask)],['عنوان الشبكة',toIP(net)],['الـBroadcast',toIP(bc)],['أول جهاز',toIP(first)],['آخر جهاز',toIP(last)],['عدد الأجهزة',hosts.toLocaleString('en')],['الـBlock size',size>=256?'—':size],['الكلاس',cls],['الماسك Binary',bin]];
+  kv.innerHTML=rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
+}
+$('#ip').addEventListener('input',calc);
+$('#ipre').addEventListener('click',e=>{if(e.target.tagName==='BUTTON'){$('#ip').value=e.target.textContent;calc();}});
+
+/* binary */
+const W8=[128,64,32,16,8,4,2,1];
+$('#bits').innerHTML=W8.map(w=>`<button type="button" data-w="${w}" aria-pressed="false">0<small>${w}</small></button>`).join('');
+function setB(n){$$('#bits button').forEach(b=>{const on=(n&+b.dataset.w)>0;b.setAttribute('aria-pressed',on);b.firstChild.textContent=on?'1':'0';});
+  $('#bres').textContent=n.toString(2).padStart(8,'0')+' = '+n;}
+$('#dec').addEventListener('input',e=>{const n=+e.target.value;if(e.target.value===''||n<0||n>255||!Number.isInteger(n)){$('#berr').textContent='الرقم لازم يكون من 0 إلى 255';return;}$('#berr').textContent='';setB(n);});
+$('#bits').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=(+$('#dec').value||0)^+b.dataset.w;$('#dec').value=n;$('#berr').textContent='';setB(n);});
+
+/* quiz */
+let qi=0,score=0;
+function showQ(){
+  const [q,o]=Q[qi];$('#qn').textContent=`سؤال ${qi+1} من ${Q.length}`;$('#qs').textContent=`النتيجة: ${score}`;
+  $('#qb').style.width=(qi/Q.length*100)+'%';$('#qq').textContent=q;$('#qx').textContent='';$('#qnext').disabled=true;
+  $('#qo').innerHTML='';o.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.dataset.i=i;$('#qo').appendChild(b);});
+}
+$('#qo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const a=Q[qi][2],ok=+b.dataset.i===a;
+  if(ok)score++;$$('#qo button').forEach(x=>{x.disabled=true;if(+x.dataset.i===a)x.classList.add('right');});if(!ok)b.classList.add('wrong');
+  $('#qx').textContent=(ok?'صح. ':'خطأ. ')+Q[qi][3];$('#qs').textContent=`النتيجة: ${score}`;$('#qnext').disabled=false;
+  if(qi===Q.length-1){$('#qnext').textContent='شوف النتيجة';}});
+$('#qnext').addEventListener('click',()=>{if(qi<Q.length-1){qi++;showQ();}else{$('#qb').style.width='100%';$('#qq').textContent=`خلصت: ${score} من ${Q.length}`;$('#qo').innerHTML='';$('#qx').textContent=score>=16?'ممتاز، جاهز تكمل للابات المتقدمة.':'راجع المواضيع اللي غلطت فيها من قسم المحتوى وجرب مرة ثانية.';$('#qnext').disabled=true;}});
+$('#qre').addEventListener('click',()=>{qi=0;score=0;$('#qnext').textContent='السؤال التالي';showQ();});
+
+calc();setB(192);showQ();paint();route();
+}
+</script>
+</body>
+</html>
